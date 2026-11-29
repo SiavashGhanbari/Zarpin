@@ -2680,6 +2680,7 @@ button.wal-toman:active{background:var(--background-surface)}
 .ad-acts button{width:36px; height:36px; display:grid; place-items:center; border:0; border-radius:50%; background:var(--background-surface); color:var(--content-primary); cursor:pointer}
 .ad-acts button.danger{color:var(--content-danger)}
 .ad-new{width:100%; height:52px; display:flex; align-items:center; justify-content:center; gap:8px; border:1px dashed var(--border-default); border-radius:16px; background:none; font:inherit; font-size:var(--font-size-label-medium); font-weight:700; color:var(--content-primary); cursor:pointer}
+.ad-empty[hidden]{display:none}
 .ad-empty{display:flex; flex-direction:column; align-items:center; text-align:center; padding:48px 16px 24px}
 .ad-empty .ico{width:56px; height:56px; padding:14px; border-radius:50%; background:var(--background-surface); color:var(--content-secondary)}
 .ad-empty b{margin-top:14px; font-size:var(--font-size-label-large); font-weight:700}
@@ -2791,6 +2792,10 @@ button.wal-toman:active{background:var(--background-surface)}
 .ad-code.multi em b{font-size:18px; line-height:26px; letter-spacing:3px}
 .dl-sh{margin:0 0 6px; font-size:var(--font-size-label-large); line-height:var(--line-height-label-large); font-weight:700}
 .dl-rcp .l1 small{font-weight:500; color:var(--content-tertiary)}
+.dl-rcp .dl-edit{width:36px; height:36px; margin-inline-end:-8px; color:var(--content-primary)}
+.dl-row .tip-k{color:inherit}
+.do-h{margin:4px 0 10px; font-size:var(--font-size-label-large); line-height:var(--line-height-label-large); font-weight:700}
+.do-h + .dp-list{margin-bottom:20px}
 .tu .st2-chips button{font-size:var(--font-size-body-medium); line-height:var(--line-height-body-medium)}
 
 /* round 16 — campaign picker in the test panel */
@@ -4803,13 +4808,10 @@ button.wal-card.wal-toman{border:1px solid var(--border-subtle)}   /* same borde
           <div class="ah-actions"><button type="button" class="circle-btn dl-faq" aria-label="پرسش‌های متداول"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 14.41C11.59 14.41 11.25 14.07 11.25 13.66V11.99C11.25 11.58 11.59 11.24 12 11.24C12.81 11.24 13.47 10.58 13.47 9.77C13.47 8.96 12.81 8.3 12 8.3C11.19 8.3 10.53 8.96 10.53 9.77C10.53 10.18 10.19 10.52 9.78 10.52C9.37 10.52 9.03 10.18 9.03 9.77C9.03 8.13 10.36 6.8 12 6.8C13.64 6.8 14.97 8.13 14.97 9.77C14.97 11.15 14.02 12.31 12.75 12.65V13.66C12.75 14.07 12.41 14.41 12 14.41Z" fill="currentColor"/> <path d="M12 22.75C6.07 22.75 1.25 17.93 1.25 12C1.25 6.07 6.07 1.25 12 1.25C17.93 1.25 22.75 6.07 22.75 12C22.75 17.93 17.93 22.75 12 22.75ZM12 2.75C6.9 2.75 2.75 6.9 2.75 12C2.75 17.1 6.9 21.25 12 21.25C17.1 21.25 21.25 17.1 21.25 12C21.25 6.9 17.1 2.75 12 2.75Z" fill="currentColor"/> <path d="M12 17.25C11.59 17.25 11.19 16.86 11.19 16.44C11.19 16.02 11.58 15.63 12 15.63C12.42 15.63 12.81 16.02 12.81 16.44C12.81 16.86 12.42 17.25 12 17.25Z" fill="currentColor"/></svg></button></div>
         </header>
         <div class="page-scroll st-list" id="doWrap">
-          <div class="dp-list" id="doList"></div>
-          <div class="dp-emptyst" id="doEmpty" hidden>
-            <div class="fi" data-fi="delivery"></div>
-            <button type="button" class="btn dp-empty-btn" id="doEmptyNew"><span class="label">سفارش شمش</span></button>
-          </div>
+          <div id="doList"></div>
+          <div class="ad-empty" id="doEmpty" hidden><svg class="ico" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.17 7.44 12 12.55l8.77-5.08M12 21.61v-9.07"/><path d="M9.93 2.48 4.59 5.45C3.38 6.12 2.39 7.8 2.39 9.18v5.65c0 1.38.99 3.06 2.2 3.73l5.34 2.97c1.14.63 3.01.63 4.15 0l5.34-2.97c1.21-.67 2.2-2.35 2.2-3.73V9.18c0-1.38-.99-3.06-2.2-3.73l-5.34-2.97c-1.15-.64-3.01-.64-4.15 0Z"/></svg><b>هنوز سفارش تحویل فیزیکی ندارید</b><p>طلای کیف پول خود را به شمش فیزیکی تبدیل کنید و در شعبه یا درب منزل تحویل بگیرید.</p></div>
         </div>
-        <div class="page-footer" id="doFoot"><button type="button" class="btn" id="doNew"><span class="label">سفارش شمش</span></button></div>
+        <div class="page-footer" id="doFoot"><button type="button" class="btn" id="doNew"><span class="label">خرید شمش فیزیکی</span></button></div>
       </section>
 
       <!-- L6 my loans -->
@@ -6645,7 +6647,7 @@ button.wal-card.wal-toman{border:1px solid var(--border-subtle)}   /* same borde
       TILES.slice(i, i += c).map(([k, label, badge]) => `<button type="button" class="tile${['profit', 'delivery', 'loan', 'credit'].includes(k) ? '' : ' soon'}" data-k="${k}">${badge ? `<em class="badge ${badge === 'جدید' ? 'green' : 'orange'}">${badge}</em>` : ''}<span class="tile-ic">${TILE_ICONS[k]}</span><span class="tile-l">${label}</span></button>`).join('') + '</div>').join('');
     $$('.tiles').forEach(t => { t.innerHTML = html; });
   }
-  $$('.tiles').forEach(t => t.addEventListener('click', e => { const tl = e.target.closest('.tile'); if (!tl) return; if (tl.dataset.k === 'profit') return openStake(); if (tl.dataset.k === 'delivery') return openDlv(); if (tl.dataset.k === 'loan') return openLoan(); if (tl.dataset.k === 'credit') return openCi(); showToast('<span>این بخش در قدم‌های بعدی طراحی می‌شود</span>'); }));
+  $$('.tiles').forEach(t => t.addEventListener('click', e => { const tl = e.target.closest('.tile'); if (!tl) return; if (tl.dataset.k === 'profit') return openStake(); if (tl.dataset.k === 'delivery') return openDlOrders(); if (tl.dataset.k === 'loan') return openLoan(); if (tl.dataset.k === 'credit') return openCi(); showToast('<span>این بخش در قدم‌های بعدی طراحی می‌شود</span>'); }));
 
   /* ---------- GOAL (savings goal feature — not the «کمپین هدف» campaign) ----------
      states: none («با هدف پس‌انداز کن!») · set (no balance: dot) · set · near (≥ 95 %, gold frame) · reached (full gold bar)
@@ -8446,9 +8448,12 @@ button.wal-card.wal-toman{border:1px solid var(--border-subtle)}   /* same borde
   const DO_BADGE = { hold:'wait', courier:'wait', onway:'wait', fail:'can', prep:'wait', delay:'wait', ready:'wait', done:'act', cx_user:'can', cx_branch:'can' };
   function renderDlOrders(){
     const empty = !DL.orders.length;
-    $('#doList').hidden = empty; $('#doEmpty').hidden = !empty; $('#doFoot').hidden = empty; $('#doWrap').classList.toggle('is-empty', empty);
-    $('#doList').innerHTML = DL.orders.map(o => `<button type="button" class="dp-card" data-o="${o.id}"><div class="dp-top"><b>${toFa(o.units.length)} شمش · ${g3(o.grams)}</b><span class="dp-badge ${DO_BADGE[o.status]}">${DSTAT[o.status][0]}</span></div>
-      <div class="dp-meta"><span>${dlWhere(o)}</span><span>${jFmt(o.date, false)}</span></div></button>`).join('');
+    $('#doList').hidden = empty; $('#doEmpty').hidden = !empty; $('#doWrap').classList.toggle('is-empty', empty);
+    const card = o => `<button type="button" class="dp-card" data-o="${o.id}"><div class="dp-top"><b>${toFa(o.units.length)} شمش · ${g3(o.grams)}</b><span class="dp-badge ${DO_BADGE[o.status]}">${DSTAT[o.status][0]}</span></div>
+      <div class="dp-meta"><span>${dlWhere(o)}</span><span>${jFmt(o.date, false)}</span></div></button>`;
+    const open = DL.orders.filter(isOpenOrder), past = DL.orders.filter(o => !isOpenOrder(o));
+    $('#doList').innerHTML = (open.length ? `<p class="do-h">سفارش‌های جاری</p><div class="dp-list">${open.map(card).join('')}</div>` : '')
+      + (past.length ? `<p class="do-h">سفارش‌های قبلی</p><div class="dp-list">${past.map(card).join('')}</div>` : '');
   }
   function openDlOrders(){
     if (gate()) return;
@@ -8456,7 +8461,7 @@ button.wal-card.wal-toman{border:1px solid var(--border-subtle)}   /* same borde
     renderDlOrders(); $('#doWrap').scrollTop = 0; stGo('dlOrders');
   }
   $('#doList').addEventListener('click', e => { const c = e.target.closest('[data-o]'); if (c) openTrack(c.dataset.o); });
-  $('#doNew').addEventListener('click', openDlv); $('#doEmptyNew').addEventListener('click', openDlv);
+  $('#doNew').addEventListener('click', openDlv);
   $$('[data-dlv]').forEach(b => b.addEventListener('click', openDlOrders));
   $('#dlGo').addEventListener('click', () => openModal($('#dlMethodModal')));
   function openLocs(){ DL.method = 'branch'; DL.q = ''; dlSet(''); renderLocs(); $('#dlLocs').scrollTop = 0; stGo('dlvLoc'); }
@@ -8518,15 +8523,14 @@ button.wal-card.wal-toman{border:1px solid var(--border-subtle)}   /* same borde
   function renderInv(){
     const c = dlCalc(), ship = DL.method === 'ship', b = branchOf(DL.branch), a = adOf(DL.addr); if (ship ? !a : !b) return;
     const rc = DL.rcp || (DL.rcp = owner());
-    let h = (ship ? shipBlock(a) + `<div class="sec-div"></div><div class="dl-rcp"><div class="l1"><b>تحویل‌گیرنده${rc.self ? ' <small>(خودم)</small>' : ''}</b><button type="button" class="dl-pill" id="dlRcpEdit">ویرایش</button></div>${rcpRows(rc)}
-        <p class="dl-info">سفارش فقط به همین شخص و با ارائه‌ی کد تحویل و کارت ملی او تحویل داده می‌شود و به شخص دیگری تحویل داده نمی‌شود.</p></div>`
+    let h = (ship ? shipBlock(a) + `<div class="sec-div"></div><div class="dl-rcp"><div class="l1"><b>تحویل‌گیرنده</b><button type="button" class="icon-btn dl-edit" id="dlRcpEdit" aria-label="ویرایش تحویل‌گیرنده"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.26 3.6 5.05 12.29c-.31.33-.61.98-.67 1.43l-.37 3.24c-.13 1.17.71 1.97 1.87 1.77l3.22-.55c.45-.08 1.08-.41 1.39-.75l8.21-8.69c1.42-1.5 2.06-3.21-.15-5.3-2.2-2.07-3.87-1.34-5.29.16Z"/><path d="M11.89 5.05a6.13 6.13 0 0 0 5.45 5.15M3 22h18"/></svg></button></div>${rcpRows(rc)}
+        <p class="dl-info">سفارش فقط به صاحب کد ملی تحویل‌گیرنده تحویل داده می‌شود.</p></div>`
       : branchBlock(b, b.city, `آماده تحویل تا ${jFmt(readyBy(b.city), false)}`) + '<p class="dl-info">همراه داشتن کارت ملی هنگام تحویل الزامی است.</p>') + '<div class="sec-div"></div>';
     h += `<div class="dl-row dl-req${DL.open ? ' open' : ''}"><button type="button" class="dl-exp" id="dlExp" aria-expanded="${DL.open}">مقدار شمش طلای درخواستی <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.31455 9.31175C6.11314 9.51075 6 9.78061 6 10.062C6 10.3434 6.11314 10.6132 6.31455 10.8122L11.2521 15.6893C11.4536 15.8882 11.7268 16 12.0117 16C12.2966 16 12.5698 15.8882 12.7712 15.6893L17.7088 10.8122C17.8998 10.6113 18.0042 10.3449 17.9999 10.0693C17.9955 9.79377 17.8828 9.53068 17.6856 9.33573C17.4884 9.14078 17.2221 9.02927 16.9431 9.0248C16.6641 9.02032 16.3943 9.12323 16.1908 9.31175L12.0117 13.4386L7.83364 9.31069C7.63218 9.11176 7.35897 9 7.07409 9C6.78922 9 6.51601 9.11282 6.31455 9.31175Z" fill="currentColor"/></svg></button><b>${g3(c.gW)}</b></div>`;
     h += `<div class="dl-itw${DL.open ? ' open' : ''}" id="dlItw"${DL.open ? '' : ' inert'}><div class="dl-itc"><div class="dl-items">${c.items.map(x => `<div class="dl-it"><img src="${x.b.img}" alt="" width="18" height="30"><span><b>${x.b.name} × ${toFa(x.n)}</b><small>کارمزد ضرب ${sout(x.b.fee)}</small></span><em>${T_((x.b.w + x.b.fee) * x.n * c.p)}</em></div>`).join('')}<button type="button" class="dl-pill" id="dlEdit">ویرایش</button></div></div></div>`;
     h += irow('مجموع کارمزد ضرب', g3(c.gF)) + irow('مجموع', g3(c.gT), 'strong') + '<div class="dl-hr"></div>' + irow('موجودی طلای کیف‌پول', g3(c.free));
     if (c.short) h += irow('کسری', g3(c.short), 'short');
-    if (c.ship) h += '<div class="dl-hr"></div>' + irow('هزینه ارسال', T_(c.shipBase)) + irow('هزینه بیمه', T_(c.ins))
-      + `<p class="ad-fee">بیمه: ${T_(INS_PER_M)} به ازای هر ۱ میلیون تومان ارزش سفارش (${T_(Math.round(c.gT * c.p))})</p>`;
+    if (c.ship) h += '<div class="dl-hr"></div>' + irow('هزینه ارسال', T_(c.shipBase)) + irow(`<span class="tip-k" data-tip="هزینه بیمه ${T_(INS_PER_M)} به ازای هر ۱ میلیون تومان از ارزش سفارش است. ارزش این سفارش: ${T_(Math.round(c.gT * c.p))}">هزینه بیمه${INFO_I}</span>`, T_(c.ins));
     $('#dlInv').innerHTML = h;
     let f = '';
     if (c.short || c.ship){
@@ -8607,8 +8611,7 @@ button.wal-card.wal-toman{border:1px solid var(--border-subtle)}   /* same borde
     const ship = o.method === 'ship', st = o.status;
     if (st.startsWith('cx') || st === 'done' || st === 'fail') return '';
     const live = ship ? ['courier', 'onway'].includes(st) : st === 'ready';
-    if (!live) return `<div class="ad-code wait"><span><small>کد تحویل</small><b class="pend">${ship ? 'بعد از شروع ارسال' : 'بعد از آماده شدن سفارش در شعبه'}</b></span></div>
-      <p class="ad-codep">کد تحویل ${ship ? 'با شروع ارسال' : 'وقتی سفارش در شعبه آماده‌ی تحویل شد'} ساخته می‌شود، برایتان پیامک می‌شود و همین‌جا نمایش داده می‌شود.</p>`;
+    if (!live) return '';                                                   // code not generated yet → nothing
     if (ship) return `<div class="ad-code"><span><small>کد تحویل سفارش</small><b>${toFa(o.dcode)}</b></span><button type="button" class="dl-pill" id="adCopy" data-code="${o.dcode}">کپی کد</button></div>
       <p class="ad-codep">هنگام تحویل، این کد را همراه کارت ملی ${o.rcp && !o.rcp.self ? 'تحویل‌گیرنده (' + o.rcp.name + ')' : 'خود'} به پیک ارائه دهید. این کد را به کس دیگری ندهید.</p>`;
     return `<div class="ad-code multi"><span><small>کد تحویل شمش‌ها</small>${o.units.map(u => `<em><i>${barOf(u.b).name}</i><b>${toFa(u.dcode)}</b></em>`).join('')}</span></div>
@@ -8915,7 +8918,7 @@ button.wal-card.wal-toman{border:1px solid var(--border-subtle)}   /* same borde
     h += '</ol><div class="sec-div"></div><p class="dl-sh">آدرس تحویل</p>'
       + `<div class="dl-br"><div class="l1"><b>${o.addr.title}</b><small>${adPost(o.addr)}</small></div><p>${adLine(o.addr)}</p><div class="dl-when">${WD_CLOCK}<b>تحویل تا ${byLbl(o.ready)}</b></div></div>`
       + '<div class="sec-div"></div><p class="dl-sh">تحویل‌گیرنده</p>' + rcpRows(o.rcp || owner())
-      + '<p class="dl-info" style="margin-top:8px">سفارش فقط به همین شخص و با ارائه‌ی کد تحویل و کارت ملی او تحویل داده می‌شود.</p>';
+      + '<p class="dl-info" style="margin-top:8px">سفارش فقط به صاحب کد ملی تحویل‌گیرنده تحویل داده می‌شود.</p>';
     $('#dlTrack').innerHTML = h;
     dlFoot(o, ['hold', 'prep']);
   }
