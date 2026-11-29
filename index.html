@@ -3256,6 +3256,7 @@ button.wal-toman:active{background:var(--background-surface)}
 .api-field input{position:absolute; inset:0; width:100%; height:100%; opacity:0; border:0}
 .api-field.ltr{direction:ltr; justify-content:flex-start}
 .api-field.ltr .api-val, .api-field.ltr .api-ph{font-family:ui-monospace, Menlo, monospace}
+.api-field.ltr.adf .api-val, .api-field.ltr.adf .api-ph{font-family:inherit}   /* form numbers (کد ملی، موبایل، کد پستی): app font, Persian digits */
 .api-val{font-size:var(--font-size-label-large); line-height:var(--line-height-label-large); color:var(--content-primary); white-space:pre}
 .api-ph{font-size:var(--font-size-body-medium); line-height:var(--line-height-body-medium); color:var(--content-disabled)}
 .api-field.has .api-ph{display:none}
@@ -4556,7 +4557,7 @@ button.wal-card.wal-toman{border:1px solid var(--border-subtle)}   /* same borde
           <label class="api-lbl" for="rcNidIn">کد ملی</label>
           <div class="api-field ltr adf" id="rcNid"><span class="api-val" id="rcNidVal"></span><span class="amt-caret"></span><span class="api-ph">۱۰ رقم</span><input id="rcNidIn" type="text" inputmode="none" autocomplete="off" dir="ltr"></div>
           <label class="api-lbl" for="rcMobIn">شماره موبایل</label>
-          <div class="api-field ltr adf" id="rcMob"><span class="api-val" id="rcMobVal"></span><span class="amt-caret"></span><span class="api-ph">09123456789</span><input id="rcMobIn" type="text" inputmode="none" autocomplete="off" dir="ltr"></div>
+          <div class="api-field ltr adf" id="rcMob"><span class="api-val" id="rcMobVal"></span><span class="amt-caret"></span><span class="api-ph">۰۹۱۲۳۴۵۶۷۸۹</span><input id="rcMobIn" type="text" inputmode="none" autocomplete="off" dir="ltr"></div>
           <p class="adf-err" id="rcErr" role="alert"></p>
         </div>
         <div class="page-footer rc-foot"><button type="button" class="btn adf-keep" id="rcSave"><span class="label">ذخیره</span></button><button type="button" class="btn btn-secondary adf-keep" id="rcCancel"><span class="label">انصراف</span></button></div>
@@ -8874,7 +8875,7 @@ button.wal-card.wal-toman{border:1px solid var(--border-subtle)}   /* same borde
   // تحویل‌گیرنده (on the pre-invoice; account owner by default, editable)
   const RC = { name:'', nid:'', mob:'', err:'', bad:'' };
   function renderRc(){
-    [['rcName', 'name'], ['rcNid', 'nid'], ['rcMob', 'mob']].forEach(([w, k]) => { $('#' + w + 'Val').textContent = RC[k]; $('#' + w).classList.toggle('has', !!RC[k]); $('#' + w).classList.toggle('bad', RC.bad === k); if ($('#' + w + 'In').value !== RC[k]) $('#' + w + 'In').value = RC[k]; });
+    [['rcName', 'name'], ['rcNid', 'nid'], ['rcMob', 'mob']].forEach(([w, k]) => { $('#' + w + 'Val').textContent = k === 'name' ? RC[k] : toFa(RC[k]); $('#' + w).classList.toggle('has', !!RC[k]); $('#' + w).classList.toggle('bad', RC.bad === k); if ($('#' + w + 'In').value !== RC[k]) $('#' + w + 'In').value = RC[k]; });
     $('#rcErr').textContent = RC.err;
   }
   bindField('rcName', 'alpha', 40, () => RC.name, v => { RC.name = v; RC.err = ''; RC.bad = ''; }, renderRc);
