@@ -35,7 +35,7 @@
 ### پیش‌نمایش، Storybook و فیگما
 - **پیش‌نمایش خصوصی claude.ai:** `https://claude.ai/artifact/Ewmx28zbrmRAZazrJZX6rX`
   - slug: `70ecaaae-a75c-4042-8cb5-9240b4a9fcfc`
-  - آخرین نسخه: `1795957425-8ed6`
+  - آخرین نسخه: `1796131721-9ab9`
   - انتشار با `publish_files` و `as: index.html`
 - **Storybook:** سورس در `storybook/` و خروجی ساخته‌شده در `ds/` است.
   - ساخت: `cd storybook && pnpm run build-storybook`
