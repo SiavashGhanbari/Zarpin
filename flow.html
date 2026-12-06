@@ -23,9 +23,10 @@
   section{background:var(--card); border:1px solid var(--line); border-radius:20px; padding:18px 16px; margin:0 0 16px; scroll-margin-top:110px}
   section h2{margin:0 0 4px; font-size:18px}
   section p{margin:0 0 12px; color:var(--muted); font-size:14px}
-  .mm{overflow-x:auto; padding:6px 0}
-  .mm svg{max-width:none !important; height:auto}
+  pre.mermaid{overflow-x:auto; padding:6px 0; margin:0}
+  pre.mermaid svg{max-width:none !important; height:auto}   /* wide charts scroll sideways instead of shrinking to unreadable */
   .legend{display:flex; flex-wrap:wrap; gap:8px 16px; font-size:13px; color:var(--muted); margin:6px 0 0}
+  .rules{margin:0; padding:0 18px 0 0; font-size:14px} .rules li{margin:0 0 6px} .rules b{color:var(--ink)}
   .legend i{display:inline-block; width:12px; height:12px; border-radius:3px; margin-left:6px; vertical-align:-1px}
   footer{max-width:1180px; margin:0 auto; padding:8px 16px 32px; color:var(--muted); font-size:13px}
   @media (max-width:600px){ .hd h1{font-size:17px} section{padding:14px 12px} }
@@ -33,10 +34,10 @@
 </head>
 <body>
 <header><div class="hd">
-  <h1>فلوچارت <span>زرپین</span></h1><small>تا ۲۰ آبان ۱۴۰۵ · روی هر کادر بزنید تا همان صفحه در پروتوتایپ باز شود</small>
+  <h1>فلوچارت <span>زرپین</span></h1><small>تا ۱۵ آذر ۱۴۰۵ · روی هر کادر بزنید تا همان صفحه در پروتوتایپ باز شود</small>
   <nav>
-    <a href="#auth">ورود</a><a href="#home">خانه</a><a href="#trade">خرید و فروش</a><a href="#wallet">کیف پول و تاریخچه</a><a href="#goal">هدف پس‌انداز</a>
-    <a href="#stake">درآمد طلایی</a><a href="#loan">وام</a><a href="#dlv">تحویل فیزیکی</a><a href="#api">API</a><a href="#alert">هشدار قیمت</a>
+    <a href="#auth">ورود</a><a href="#home">خانه</a><a href="#ui">الگوهای عمومی</a><a href="#trade">خرید و فروش</a><a href="#wallet">کیف پول و تاریخچه</a><a href="#topup">واریز تومان</a><a href="#wd">برداشت تومان</a><a href="#goal">هدف پس‌انداز</a>
+    <a href="#stake">درآمد طلایی</a><a href="#loan">وام</a><a href="#credit">خرید قسطی</a><a href="#dlv">تحویل در شعبه</a><a href="#ship">ارسال درب منزل</a><a href="#api">API</a><a href="#alert">هشدار قیمت</a>
   </nav>
 </div></header>
 <main>
@@ -86,6 +87,17 @@ flowchart RL
   click LV "./Loans/View" _self
 </pre></section>
 
+<section id="ui"><h2>الگوهای عمومی</h2><p>این‌ها در همه‌ی فیچرها یک‌جور نمایش داده می‌شوند؛ در فلوهای پایین فقط اسمشان آمده.</p>
+<ul class="rules">
+  <li><b>دیالوگ تأیید / هشدار</b> (حذف، لغو، تأیید): تصویر، تایتل اکشن، توضیح، دو دکمه کنار هم. دکمه‌ی مشکی گزینه‌ی امن است و اکشن مخرب قرمز با حاشیه.</li>
+  <li><b>امپتی‌استیت فیچر</b> (وام، خرید قسطی، تحویل فیزیکی، درآمد طلایی): تصویر، تیتر، توضیح، سه مزیت، دکمه‌ی اصلی.</li>
+  <li><b>صفحه‌ی موفقیت</b>: واریز ← «خرید طلا» / «صفحه اصلی» · برداشت، خرید و فروش ← «صفحه اصلی» / «تاریخچه». بدون استپ و بدون تخمین زمان.</li>
+  <li><b>کد تأیید</b>: یک برگه‌ی مشترک برای همه‌ی اکشن‌های حساس.</li>
+  <li><b>پرسش‌های متداول</b>: از آیکن «؟» هدر هر فیچر، در یک باتم‌شیت مشترک.</li>
+  <li><b>توضیح هزینه‌ها</b>: آیکن اینفو کنار عنوان ردیف که تول‌تیپ باز می‌کند.</li>
+  <li><b>تاریخچه</b>: هر درخواست فقط یک آیتم دارد.</li>
+</ul></section>
+
 <section id="trade"><h2>خرید و فروش</h2><p>همه خریدهای اپ (حتی خرید کسری در سپرده، وام و تحویل) از همین فلوی پیش‌فاکتور می‌گذرند. سقف پرداخت از درگاه در هر خرید ۴۰۰ میلیون تومان است.</p>
 <pre class="mermaid">
 flowchart RL
@@ -97,7 +109,7 @@ flowchart RL
   CQ -- "خیر / کارت جدید" --> CA["صفحه افزودن کارت: شماره ۱۶ رقمی، تشخیص بانک، فقط کارت به نام صاحب کد ملی"]:::page --> CD
   CQ -- "بله" --> GW["پرداخت کسری از درگاه"]:::page --> RS
   click CD "./Purchase/Card" _self
-  B -- "بله" --> RS["نتیجه خرید / فروش"]:::page --> OK["تاریخچه · موفق"]:::ok
+  B -- "بله" --> RS["صفحه موفقیت: «صفحه اصلی» / «تاریخچه»"]:::ok --> OK["تاریخچه خرید و فروش"]:::page
   RS -. "خطا" .-> FL["ناموفق · برگشت پول"]:::err
   M -- "قیمت مشخص" --> LP["تعیین قیمت"]:::sheet --> PF2["پیش‌فاکتور"]:::sheet --> OP["سفارش باز (مسدود در «سایر»)"]:::ok
   T --> BELL["زنگوله ← هشدار قیمت"]:::page
@@ -110,7 +122,8 @@ flowchart RL
 <pre class="mermaid">
 flowchart RL
   W["کیف پول"]:::page --> TM["تومان (یک خط)"]:::page --> TS["شیت تومان: واریز · برداشت · خرید"]:::sheet
-  TS --> TU["افزایش موجودی (انتخاب کارت ← درگاه)"]:::page
+  TS --> TU["واریز تومان (فلوی جدا ↓)"]:::page
+  TS --> WD["برداشت تومان (فلوی جدا ↓)"]:::page
   TS --> TR["خرید طلا"]:::page
   W --> GD["طلا / نقره"]:::page --> GS["شیت دارایی: در دسترس + مسدودشده"]:::sheet --> FZ{"مسدودشده ▾"}:::dec
   FZ --> F1["وثیقه وام"]:::page
@@ -119,12 +132,48 @@ flowchart RL
   W --> HI["تاریخچه"]:::page --> HT{"تب"}:::dec
   HT --> H1["خرید و فروش"]:::page --> HD["جزئیات تراکنش"]:::page
   HT --> H2["واریز: «واریز تومان/طلا» + شرح (درگاه، سود سپرده، جایزه دعوت…)"]:::page --> HD
-  HT --> H3["برداشت"]:::page --> HD
-  HT --> H4["تحویل فیزیکی"]:::page --> TRK["پیگیری سفارش"]:::page
+  HT --> H3["برداشت: بدون صفحه جزئیات"]:::page --> RC["دکمه «مشاهده رسید بانکی» زیر هر کارت"]:::page
+  HT --> H4["تحویل فیزیکی: یک آیتم برای هر سفارش"]:::page --> TRK["پیگیری سفارش"]:::page
   click W "./Wallet" _self
   click HI "./Wallet/History" _self
   click HD "./Wallet/History/Details" _self
   click TU "./TopUp" _self
+</pre></section>
+
+<section id="topup"><h2>واریز تومان و کارت‌های بانکی</h2><p>روش پرداخت داخل خود صفحه است و باتم‌شیت پیش‌فاکتور ندارد. فقط کارت به نام صاحب کد ملی قبول می‌شود.</p>
+<pre class="mermaid">
+flowchart RL
+  E["کیف پول ← تومان ← واریز"]:::page --> T["واریز: مبلغ + روش پرداخت"]:::page
+  T --> FQ["؟ پرسش‌های متداول"]:::sheet
+  T --> CQ{"کارت ثبت‌شده دارد؟"}:::dec
+  CQ -- "خیر" --> CE["امپتی‌استیت کارت + «افزودن کارت»"]:::page --> CA["افزودن کارت: شماره ۱۶ رقمی، تشخیص بانک"]:::page --> CL
+  CQ -- "بله" --> CL["انتخاب کارت (برچسب «آخرین استفاده»)"]:::sheet --> GW["درگاه بانکی"]:::page
+  GW --> OK["واریز موفق: «خرید طلا» / «صفحه اصلی»"]:::ok
+  GW -. "خطا" .-> FL["ناموفق"]:::err
+  M["منو ← کارت‌های بانکی"]:::page --> MQ{"کارت دارد؟"}:::dec
+  MQ -- "خیر" --> ME["امپتی‌استیت + افزودن کارت"]:::page --> CA
+  MQ -- "بله" --> MC["لیست کارت‌ها"]:::page
+  MC --> ED["ویرایش کارت"]:::page
+  MC --> DL["دیالوگ حذف کارت"]:::sheet --> MC
+  MC --> CA
+  click T "./TopUp" _self
+  click CL "./Purchase/Card" _self
+  click CA "./Purchase/Card/Add" _self
+</pre></section>
+
+<section id="wd"><h2>برداشت تومان</h2><p>تخمین زمان واریز نمایش داده نمی‌شود و برداشت صفحه‌ی جزئیات ندارد. شبای جدید فقط از باتم‌شیت انتخاب شبا اضافه می‌شود.</p>
+<pre class="mermaid">
+flowchart RL
+  E["کیف پول ← تومان ← برداشت"]:::page --> F["فرم برداشت: مبلغ + شبا"]:::page --> V{"بیشتر از موجودی؟"}:::dec
+  V -- "بله" --> ER["خطا زیر ورودی"]:::err
+  V -- "خیر" --> IQ{"شبا دارد؟"}:::dec
+  IQ -- "خیر" --> IE["امپتی‌استیت شبا داخل برگه"]:::sheet --> IA["افزودن شبا"]:::sheet --> IS
+  IQ -- "بله" --> IS["برگه انتخاب شبا"]:::sheet --> OTP["کد تأیید برداشت"]:::sheet --> OK["درخواست ثبت شد: «صفحه اصلی» / «تاریخچه برداشت»"]:::ok
+  OK --> H["تاریخچه ← تب برداشت"]:::page --> Q{"رسید بانکی صادر شده؟"}:::dec
+  Q -- "خیر (در صف)" --> N["متن کوچک: «هر وقت رسید صادر شد از همین‌جا ببینید»"]:::page
+  Q -- "بله" --> R["«مشاهده رسید بانکی» ← رسید در سایت جیبیت"]:::ok
+  R -. "خطای دریافت" .-> RE["پیام خطا"]:::err
+  click H "./Wallet/History" _self
 </pre></section>
 
 <section id="goal"><h2>هدف پس‌انداز</h2><p>هدف = یک یا چند شمش فیزیکی؛ مقدار هدف = وزن شمش‌ها + کارمزد ضرب. پیشرفت با کل طلای کاربر (آزاد + سپرده + وثیقه) محاسبه می‌شود. فقط طلا (در خرید و فروش نقره ویجت نمایش داده نمی‌شود). ورودی‌ها: ویجت هدف در خانه، کیف پول و صفحه خرید و فروش.</p>
@@ -208,25 +257,88 @@ flowchart RL
   click WN "./Loans/WarningGuide" _self
 </pre></section>
 
-<section id="dlv"><h2>تحویل فیزیکی</h2><p>سقف ۴۰۰ میلیون فقط برای بخشی است که از درگاه پرداخت می‌شود؛ موجودی کیف پول روی آن اضافه می‌شود. اگر از سقف بیشتر شود، دکمه «ویرایش سفارش» می‌شود.</p>
+<section id="credit"><h2>خرید قسطی (اعتبار خرید طلا و نقره)</h2><p>اعتبار ۱۰ تا ۲۰۰ میلیون تومان، اقساط ۶ تا ۲۴ ماهه، بدون چک و ضامن. طلا یا نقره‌ی خریده‌شده تا پایان اقساط وثیقه است. اعتبار نقره فقط از زرپین.</p>
+<pre class="mermaid">
+flowchart RL
+  T["کاشی خرید قسطی"]:::page --> HQ{"اعتبار دارد؟"}:::dec
+  HQ -- "خیر" --> EM["امپتی‌استیت فیچر + «درخواست اعتبار»"]:::page --> RQ
+  HQ -- "بله" --> LS["اعتبارهای من"]:::page --> RQ["درخواست: مبلغ + مدت + طلا/نقره"]:::page
+  RQ --> AS["برگه انتخاب دارایی"]:::sheet --> RQ
+  RQ --> PV{"تأمین‌کننده پیدا شد؟"}:::dec
+  PV -- "خیر" --> NP["تأمین‌کننده‌ای پیدا نشد"]:::err
+  PV -- "بله" --> DT["جزئیات اعتبار + شرایط و تعهدات"]:::page --> WHO{"تأمین‌کننده"}:::dec
+  WHO -- "زرپین" --> PY["پرداخت هزینه و قسط اول"]:::page --> OT1["کد تأیید"]:::sheet --> ON["اعتبار فعال شد · طلا/نقره در کیف پول (وثیقه)"]:::ok
+  WHO -- "دیگر" --> OT2["کد تأیید"]:::sheet --> RG["درخواست ثبت شد"]:::ok --> TR["انتقال به تأمین‌کننده"]:::page --> RV["در حال بررسی / تکمیل نشده"]:::page
+  LS --> VW["جزئیات اعتبار"]:::page
+  VW --> PI["پرداخت قسط"]:::page
+  VW --> AD["افزایش وثیقه"]:::page --> AR{"نتیجه"}:::dec
+  AR -- "موفق" --> AOK["وثیقه افزایش یافت"]:::ok
+  AR -- "ناموفق" --> AER["افزایش وثیقه ناموفق"]:::err
+  VW --> HL{"ارزش وثیقه"}:::dec
+  HL -- "حد هشدار" --> WN["دیالوگ حد هشدار ← افزایش وثیقه"]:::sheet --> AD
+  HL -- "حد فروش" --> LQ["لیکوئید: فروش وثیقه و بستن اعتبار"]:::err
+  click LS "./Credit" _self
+  click RQ "./Credit/Request" _self
+  click DT "./Credit/Details" _self
+  click VW "./Credit/View" _self
+  click AD "./Credit/AddCollateral" _self
+</pre></section>
+
+<section id="dlv"><h2>تحویل فیزیکی: ورود و تحویل در شعبه</h2><p>طلای سفارش اول در کیف پول مسدود می‌شود، بعد توسط زرپین تأیید و در سیستم ثبت می‌شود و می‌رود به آماده‌سازی. کد تحویل فقط وقتی سفارش در شعبه «آماده تحویل» شد ساخته و پیامک می‌شود (هر شمش یک کد). لغو فقط تا قبل از آماده شدن. فاکتور فقط بعد از تحویل؛ قبلش «جزئیات خرید».</p>
 <pre class="mermaid">
 flowchart RL
   T["کاشی تحویل فیزیکی"]:::page --> OR{"سفارش دارد؟"}:::dec
-  OR -- "خیر" --> EM["امپتی‌استیت + «سفارش شمش»"]:::page --> PK
-  OR -- "بله" --> LS["سفارش‌های تحویل"]:::page --> PK["انتخاب شمش"]:::page
-  LS --> TRK["پیگیری سفارش"]:::page
-  PK --> BR["انتخاب شعبه"]:::page --> INV["فاکتور"]:::page --> CP{"پرداخت از درگاه بیش از ۴۰۰ میلیون؟"}:::dec
+  OR -- "خیر" --> EM["امپتی‌استیت فیچر + «خرید شمش فیزیکی»"]:::page --> PK
+  OR -- "بله" --> LS["سفارش‌های جاری / سفارش‌های قبلی + «خرید شمش فیزیکی»"]:::page --> PK["انتخاب شمش"]:::page
+  LS --> TRK
+  PK --> MT["برگه روش تحویل: حضوری در شعب / ارسال درب منزل"]:::sheet
+  MT -- "ارسال" --> SHIP["فلوی ارسال درب منزل ↓"]:::page
+  MT -- "شعبه" --> BR["انتخاب شعبه (فیلتر شهر)"]:::page --> NC{"شعبه در شهر کاربر هست؟"}:::dec
+  NC -- "خیر" --> SHIP
+  NC -- "بله" --> INV["پیش‌فاکتور: شمش‌ها، کارمزد، کیف پول + کسری"]:::page --> CP{"پرداخت از درگاه بیش از ۴۰۰ میلیون؟"}:::dec
   CP -- "بله" --> ED["«ویرایش سفارش»"]:::err --> PK
-  CP -- "خیر" --> SH{"طلای کافی؟"}:::dec
-  SH -- "خیر" --> SS["شیت «موجودی طلا کافی نیست»"]:::sheet --> OTP
-  SH -- "بله" --> OTP["کد تأیید سفارش"]:::sheet --> BY["خرید کسری (در صورت نیاز)"]:::page --> OK["سفارش ثبت شد"]:::ok --> TRK
-  TRK --> CXL["لغو سفارش"]:::page
+  CP -- "خیر" --> OTP["کد تأیید سفارش"]:::sheet --> BY["پرداخت کسری (در صورت نیاز)"]:::page --> TRK
+  TRK["پیگیری"]:::page --> S1["ثبت سفارش و مسدودسازی طلا · «در انتظار تأیید»"]:::page --> S2["تأیید و ثبت در سیستم"]:::page --> S3["آماده‌سازی"]:::page
+  S3 -. "تأخیر" .-> S3D["تأخیر + تاریخ جدید"]:::err --> S4
+  S3 --> S4["آماده تحویل در شعبه · کد تحویل هر شمش"]:::page --> S5["تحویل شد · «نمایش فاکتور»"]:::ok
+  S1 --> CX{"لغو؟ (فقط انتظار تأیید / آماده‌سازی / تأخیر)"}:::dec
+  CX -- "توسط کاربر" --> CU["لغو شد · طلا آزاد"]:::err
+  S3 -. "شعبه نتوانست" .-> CB["لغو توسط شعبه · طلا آزاد"]:::err
+  TRK --> DET["جزئیات خرید (فاکتور فقط بعد از تحویل)"]:::page
   click LS "./Delivery" _self
   click PK "./Delivery/New" _self
   click BR "./Delivery/Branch" _self
   click INV "./Delivery/Invoice" _self
   click TRK "./Delivery/Tracking" _self
-  click CXL "./Delivery/Cancel" _self
+  click DET "./Delivery/Details" _self
+  click CU "./Delivery/Cancel" _self
+</pre></section>
+
+<section id="ship"><h2>تحویل فیزیکی: ارسال درب منزل</h2><p>زمان ارسال ثابت: تهران ۴۸ ساعت، شهرستان ۷۲ ساعت (بدون انتخاب بازه). هزینه ارسال ۲۱۰ هزار تومان ثابت؛ بیمه ۵ هزار تومان برای هر ۱ میلیون تومان ارزش سفارش. سفارش فقط به صاحب کد ملی تحویل‌گیرنده، با کد تحویل، داده می‌شود. کد تحویل فقط بعد از شروع ارسال ساخته و پیامک می‌شود؛ قبلش هیچ چیزی نمایش داده نمی‌شود.</p>
+<pre class="mermaid">
+flowchart RL
+  S["روش تحویل: ارسال درب منزل"]:::sheet --> AQ{"آدرس دارد؟"}:::dec
+  AQ -- "خیر" --> MAP["آدرس جدید: نقشه"]:::page
+  AQ -- "بله" --> AL["انتخاب آدرس"]:::page
+  AL --> MAP
+  MAP --> AF["جزئیات آدرس: شهر، پلاک، واحد، کد پستی · عنوان در آخر"]:::page --> DUP{"عنوان تکراری؟"}:::dec
+  DUP -- "بله" --> DE["خطا: عنوان تکراری"]:::err
+  DUP -- "خیر" --> AL
+  AL --> INV["پیش‌فاکتور: زمان ارسال (بولد) · تحویل‌گیرنده · هزینه ارسال + هزینه بیمه ⓘ"]:::page
+  INV --> RC["ویرایش تحویل‌گیرنده: نام، کد ملی، موبایل · «تحویل به خودم» · انصراف"]:::page --> CH{"اطلاعات عوض شد؟"}:::dec
+  CH -- "بله" --> RD["دیالوگ: پیک فقط به همین شخص با همین کد ملی تحویل می‌دهد"]:::sheet --> INV
+  CH -- "خیر" --> INV
+  INV --> OTP["کد تأیید + پرداخت (کیف پول + کسری)"]:::sheet --> T1["ثبت سفارش و مسدودسازی طلا · «در انتظار تأیید»"]:::page
+  T1 --> T2["تأیید و ثبت در سیستم"]:::page --> T3["آماده‌سازی"]:::page --> T4["در حال ارسال · کد تحویل ساخته و پیامک می‌شود"]:::page
+  T4 --> T5["تحویل شد · «تحویل شده در …» · «نمایش فاکتور»"]:::ok
+  T4 -. "تحویل‌گیرنده نبود / کد یا کارت ملی ارائه نشد" .-> FL["تحویل ناموفق · برگشت به گالری زرپین"]:::err
+  T1 --> CX{"لغو؟ (فقط انتظار تأیید / آماده‌سازی)"}:::dec -- "بله" --> CU["لغو شد · طلا آزاد · هزینه ارسال و بیمه برمی‌گردد"]:::err
+  M["منو ← آدرس‌های من"]:::page --> MQ{"آدرس دارد؟"}:::dec
+  MQ -- "خیر" --> ME["امپتی‌استیت آدرس"]:::page --> MAP
+  MQ -- "بله" --> ML["لیست آدرس‌ها"]:::page --> MD["دیالوگ حذف آدرس"]:::sheet
+  ML --> MAP
+  click INV "./Delivery/Invoice" _self
+  click T1 "./Delivery/Tracking" _self
 </pre></section>
 
 <section id="api"><h2>API</h2>
@@ -260,9 +372,11 @@ flowchart RL
   classDef ok fill:#EAF7EF,stroke:#2E9B62,color:#141414,stroke-width:1px;
   classDef err fill:#FDECEC,stroke:#D9534F,color:#141414,stroke-width:1px;`;
   document.querySelectorAll('pre.mermaid').forEach(p => { p.textContent = p.textContent.trimEnd() + '\n' + DEFS; });
-  mermaid.initialize({ startOnLoad:true, securityLevel:'loose', theme:'base',
+  mermaid.initialize({ startOnLoad:false, securityLevel:'loose', theme:'base',
     themeVariables:{ fontFamily:'Vazirmatn, system-ui, sans-serif', fontSize:'14px', lineColor:'#9A9A9A', primaryTextColor:'#141414' },
     flowchart:{ curve:'basis', nodeSpacing:28, rankSpacing:42, htmlLabels:true } });
+  // draw each chart at its natural size (14px text); wide charts scroll sideways inside their card
+  document.fonts.ready.then(() => mermaid.run({ querySelector:'pre.mermaid' })).then(() => document.querySelectorAll('pre.mermaid svg').forEach(g => { if (g.style.maxWidth) g.style.width = g.style.maxWidth; }));
 </script>
 </body>
 </html>
