@@ -3847,3 +3847,20 @@ button.wal-card.wal-toman{border:1px solid var(--border-subtle)}   /* same borde
 .rf-sfoot .rf-code{margin-bottom:12px}
 .rf-btns{display:grid; grid-template-columns:1fr 1fr; gap:12px}
 .rf-btns .btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; text-decoration:none; margin-top:0}
+/* history header button, totals box, campaign hero + steps */
+.rf-st b > span{font-weight:600; color:var(--content-secondary)}
+.rf-tot{background:var(--background-surface); border-radius:16px; padding:4px 16px}
+.rf-tot .sr + .sr{border-top:0}
+#rhList .dp-hist{margin-top:8px}
+#rhList .dp-hempty{margin-top:48px}
+.rf-camp .rf-hero{margin:-16px calc(var(--gutter) * -1) 0; padding:0}
+.rf-camp .rf-hero img{width:100%; height:auto; object-fit:cover}
+.rf-camp .rf-hero h2{margin-top:-40px; font-size:var(--font-size-heading-medium); line-height:var(--line-height-heading-medium); position:relative}
+.rf-camp .rf-hero p{max-width:260px; font-size:var(--font-size-body-medium); line-height:var(--line-height-body-medium); font-weight:600; color:var(--content-primary)}
+.rf-camp #rfIntro .in-img{width:100%; max-width:none; margin-bottom:0}
+.rf-camp .rf-sum{margin-top:24px}
+.rf-steps{list-style:none; margin:16px 0 0; padding:0; display:flex; flex-direction:column; gap:16px}
+.rf-steps[hidden]{display:none}
+.rf-steps li{display:flex; align-items:center; gap:12px; font-size:var(--font-size-label-medium); line-height:var(--line-height-label-medium); font-weight:600; color:var(--content-primary)}
+.rf-sic{flex:none; width:36px; height:36px; border-radius:50%; background:var(--background-surface); display:grid; place-items:center; color:var(--content-primary)}
+.device:not(.camp-invite) .camp-rf{display:none}
