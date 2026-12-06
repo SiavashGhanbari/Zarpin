@@ -10,6 +10,7 @@
     pin(); new MutationObserver(pin).observe(r, { attributes:true, attributeFilter:['data-theme'] }); })();
 </script>
 <title>زرپین — پروتوتایپ</title>
+<base href="./">   <!-- freezes relative paths (assets/…) to the app folder; the router later rewrites the address to nested paths like /Delivery/Tracking -->
 <link rel="stylesheet" href="app.css?v=25a95bfb">
 </head>
 <body>
