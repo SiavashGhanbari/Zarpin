@@ -37,7 +37,7 @@
   <h1>فلوچارت <span>زرپین</span></h1><small>تا ۱۵ آذر ۱۴۰۵ · روی هر کادر بزنید تا همان صفحه در پروتوتایپ باز شود</small>
   <nav>
     <a href="#auth">ورود</a><a href="#home">خانه</a><a href="#ui">الگوهای عمومی</a><a href="#trade">خرید و فروش</a><a href="#wallet">کیف پول و تاریخچه</a><a href="#topup">واریز تومان</a><a href="#wd">برداشت تومان</a><a href="#goal">هدف پس‌انداز</a>
-    <a href="#stake">درآمد طلایی</a><a href="#loan">وام</a><a href="#credit">خرید قسطی</a><a href="#dlv">تحویل در شعبه</a><a href="#ship">ارسال درب منزل</a><a href="#api">API</a><a href="#alert">هشدار قیمت</a>
+    <a href="#stake">درآمد طلایی</a><a href="#loan">وام</a><a href="#credit">خرید قسطی</a><a href="#dlv">تحویل در شعبه</a><a href="#ship">ارسال درب منزل</a><a href="#invite">دعوت دوست</a><a href="#api">API</a><a href="#alert">هشدار قیمت</a>
   </nav>
 </div></header>
 <main>
@@ -75,6 +75,7 @@ flowchart RL
   H --> ST["درآمد طلایی"]:::page
   H --> LN["وام"]:::page
   H --> DL["تحویل فیزیکی"]:::page
+  H --> RF["دعوت دوست"]:::page
   H --> MN["منو ← API"]:::sheet
   H --> HC["کارت «طلای شما قفل شده ولی به ونسی نرفته‌اید»"]:::sheet --> VZ["انتقال به ونسی"]:::page
   H --> BN["بنر کمپین نقره"]:::page --> TB
@@ -84,6 +85,7 @@ flowchart RL
   click WL "./Wallet" _self
   click ST "./Staking" _self
   click DL "./Delivery" _self
+  click RF "./Invite" _self
   click LV "./Loans/View" _self
 </pre></section>
 
@@ -339,6 +341,19 @@ flowchart RL
   ML --> MAP
   click INV "./Delivery/Invoice" _self
   click T1 "./Delivery/Tracking" _self
+</pre></section>
+
+<section id="invite"><h2>دعوت دوست</h2><p>دعوت موفق = دوست با کد دعوت ثبت‌نام کند و طلا بخرد؛ جایزه‌ی هر دعوت موفق ۱۰ سوت طلای آب‌شده که به کیف پول طلا واریز می‌شود (تاریخچه کیف پول، تب واریز، «جایزه دعوت دوست»). دعوت معلق = ثبت‌نام کرده ولی هنوز نخریده. ورودی‌ها: کاشی و دسترسی سریع خانه، بنر «این دعوت، طلاست!»، نوار دعوت کیف پول، منو. کد دعوت در همه‌ی صفحه‌ها و شیت ارسال یک ردیف ثابت با «کپی کد» است.</p>
+<pre class="mermaid">
+flowchart RL
+  H["خانه / کیف پول / منو"]:::page --> A{"دعوتی دارد؟"}:::dec
+  A -- "خیر" --> E["امپتی‌استیت: معرفی + کد دعوت"]:::page
+  A -- "بله" --> R["دعوت دوست: کارت جایزه (موفق + معلق)"]:::page --> M["دعوت‌های من: معلق‌ها + جوایز دریافت‌شده"]:::page
+  E --> S["شیت ارسال دعوت‌نامه: رنگ + شکل، دانلود عکس، کپی متن"]:::sheet
+  R --> S
+  M --> S
+  click R "./Invite" _self
+  click M "./Invite/History" _self
 </pre></section>
 
 <section id="api"><h2>API</h2>

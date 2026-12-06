@@ -955,10 +955,10 @@
   function renderTiles(n){
     let i = 0;
     const html = tileRows(n).map(c => `<div class="tile-row" style="grid-template-columns:repeat(${c},1fr)">` +
-      TILES.slice(i, i += c).map(([k, label, badge]) => `<button type="button" class="tile${['profit', 'delivery', 'loan', 'credit'].includes(k) ? '' : ' soon'}" data-k="${k}">${badge ? `<em class="badge ${badge === 'جدید' ? 'green' : 'orange'}">${badge}</em>` : ''}<span class="tile-ic">${TILE_ICONS[k]}</span><span class="tile-l">${label}</span></button>`).join('') + '</div>').join('');
+      TILES.slice(i, i += c).map(([k, label, badge]) => `<button type="button" class="tile${['invite', 'profit', 'delivery', 'loan', 'credit'].includes(k) ? '' : ' soon'}" data-k="${k}">${badge ? `<em class="badge ${badge === 'جدید' ? 'green' : 'orange'}">${badge}</em>` : ''}<span class="tile-ic">${TILE_ICONS[k]}</span><span class="tile-l">${label}</span></button>`).join('') + '</div>').join('');
     $$('.tiles').forEach(t => { t.innerHTML = html; });
   }
-  $$('.tiles').forEach(t => t.addEventListener('click', e => { const tl = e.target.closest('.tile'); if (!tl) return; if (tl.dataset.k === 'profit') return openStake(); if (tl.dataset.k === 'delivery') return openDlOrders(); if (tl.dataset.k === 'loan') return openLoan(); if (tl.dataset.k === 'credit') return openCi(); showToast('<span>این بخش در قدم‌های بعدی طراحی می‌شود</span>'); }));
+  $$('.tiles').forEach(t => t.addEventListener('click', e => { const tl = e.target.closest('.tile'); if (!tl) return; if (tl.dataset.k === 'invite') return openRf(); if (tl.dataset.k === 'profit') return openStake(); if (tl.dataset.k === 'delivery') return openDlOrders(); if (tl.dataset.k === 'loan') return openLoan(); if (tl.dataset.k === 'credit') return openCi(); showToast('<span>این بخش در قدم‌های بعدی طراحی می‌شود</span>'); }));
 
   /* ---------- GOAL (savings goal feature — not the «کمپین هدف» campaign) ----------
      states: none («با هدف پس‌انداز کن!») · set (no balance: dot) · set · near (≥ 95 %, gold frame) · reached (full gold bar)
@@ -2405,7 +2405,7 @@
     { id:'d2', tab:'deposit', title:'واریز داخلی (زرپین به زرپین)', asset:'gold', v:0.06, src:'از <bdi dir="ltr">۰۹۱۲ ••• ۴۵۶۷</bdi>', status:'done', date:tt(1405,7,27,'۱۶:۵۴'), code:'MEXP4DFDVWMN' },
     { id:'d3', tab:'deposit', title:'واریز تومان', asset:'toman', v:26218440, src:'درگاه پرداخت', status:'done', date:tt(1405,7,24,'۱۹:۵۸'), code:'N6CVBR6T66YQ' },
     { id:'d4', tab:'deposit', title:'واریز تومان', asset:'toman', v:2618097, src:'درگاه پرداخت', status:'rejected', date:tt(1405,7,20,'۱۶:۲۷'), code:'AJRQSD94FBKWU' },
-    { id:'d5', tab:'deposit', title:'جایزه دعوت دوست', asset:'gold', v:0.003, src:'دعوت از <bdi dir="ltr">۰۹۳۵ ••• ۸۸۲۱</bdi>', status:'done', date:tt(1405,7,19,'۱۴:۲۳'), code:'3GA4SVMMJYSC' },
+    { id:'d5', tab:'deposit', title:'جایزه دعوت دوست', asset:'gold', v:0.01, src:'دعوت از <bdi dir="ltr">۰۹۳۵ ••• ۸۸۲۱</bdi>', status:'done', date:tt(1405,7,19,'۱۴:۲۳'), code:'3GA4SVMMJYSC' },
     { id:'w0', tab:'withdraw', title:'برداشت تومان', asset:'toman', v:3500000, fee:2000, iban:'i1', status:'queued', date:'now-6', code:'WDQ4N8ZK2LM1' },
     { id:'w4', tab:'withdraw', title:'برداشت تومان', asset:'toman', v:8000000, fee:2000, iban:'i2', status:'waiting', date:'now-95', sent:'now-88', code:'WDW7P3XC9QA2' },
     { id:'w1', tab:'withdraw', title:'برداشت تومان', asset:'toman', v:5000000, fee:2000, iban:'i1', status:'done', date:tt(1405,8,3,'۱۱:۰۵'), sent:'۱۱:۰۶', paid:'۱۴:۰۲', code:'WD2LQ7N0XKA1' },
@@ -4042,7 +4042,7 @@
      Changing any switch resets the prototype to the home screen in that state.
      ===================================================================== */
   var CAMP_SILVER = false, svSeen = false;
-  const test = { dlvShip:'none', ciState:'none', ciMetal:'gold', ciProv:'zarpin', ciHealth:'safe', ciFind:'ok', ciRes:'ok', goal:'mid', loan:'none', kyc:'1', bank:'ok', loanPx:'same', loanHealth:'ok', login:'1', balance:'1', apis:'some', number:'new', homev:'old', tiles:'5', tradev:'old', deps:'many', buyres:'ok', dlv:'none', dlvHist:'0' };
+  const test = { rf:'both', dlvShip:'none', ciState:'none', ciMetal:'gold', ciProv:'zarpin', ciHealth:'safe', ciFind:'ok', ciRes:'ok', goal:'mid', loan:'none', kyc:'1', bank:'ok', loanPx:'same', loanHealth:'ok', login:'1', balance:'1', apis:'some', number:'new', homev:'old', tiles:'5', tradev:'old', deps:'many', buyres:'ok', dlv:'none', dlvHist:'0' };
   const TRADES = { new:$('#screenTrade2'), old:$('#screenTrade') };
   const TOTAL = 201061381;
   const tpToggle = $('#tpToggle'), tpPanel = $('#tpPanel');
@@ -4075,6 +4075,7 @@
     if (k === 'loanHealth'){ lwSeen = false; resetLoan(); refreshLoanUI(); syncTp(); if (state.screen === 'loanView' && LN.loans[0]){ LN.cur = LN.loans[0]; renderLoanView(); } return; }
     if (['bank', 'loanPx'].includes(k)){ syncTp(); if (state.screen === 'loanView') renderLoanView(); return; }
     if (k === 'apis'){ resetApi(); renderApi(); return syncTp(); }
+    if (k === 'rf'){ resetRf(); renderRf(); if (state.screen === 'inviteHist') renderRfHist(); return syncTp(); }
     if (k === 'dlv' || k === 'dlvHist'){
       resetDlv(); renderDlv(); syncTp();
       const o = DL.orders.find(x => x.id === 'od4');                // a status change the user would be texted about
@@ -4805,6 +4806,93 @@
   $$('.tp-step button').forEach(b => b.addEventListener('click', () => {
     test.tiles = String(Math.min(6, Math.max(2, +test.tiles + +b.dataset.step))); applyTest();
   }));
+  /* ---------- R) دعوت دوست (referral) ----------
+     Entry: tile / quick action / banners / wallet strip / menu → #screenInvite (always; never straight to the share sheet).
+     test.rf: none (empty state: intro + code) · pend (invites, no reward yet) · both (rewards + pending).
+     A successful invite = the friend registered with the code AND bought gold → ۱۰ سوت to the inviter's gold wallet.
+     The invite code is the user's (demo: SDUHFE); the share sheet picks a card colour (dark/light) and shape (vertical/horizontal/square). */
+  const RF_CODE = 'SDUHFE', RF_SOT = 10;
+  const RF_CARDS = { vd:'assets/rf-vd-835eb3.png', vl:'assets/rf-vl-20f08e.png', hd:'assets/rf-hd-4642c5.png', hl:'assets/rf-hl-bc5dd9.png', sd:'assets/rf-sd-80a6af.png', sl:'assets/rf-sl-030a04.png' };
+  const RF_GIFT = 'assets/rf-gift-29cdb1.png';
+  const RF_TEXT = `یه دعوت هم‌وزن طلا! با کد دعوت من ${RF_CODE} در زرپین ثبت‌نام کن و طلا بخر تا هر دومون طلا بگیریم.`;
+  const RF = { ok:[], pend:[], c:'d', s:'v' };
+  const rfPh = p => `<bdi dir="ltr">${p}</bdi>`;
+  function resetRf(){
+    const d = n => jAddDays(J_TODAY, -n);
+    const OK = [['۰۹۳۵ ••• ۸۸۲۱', 3, '۱۴:۲۳'], ['۰۹۱۲ ••• ۴۰۱۷', 9, '۱۰:۰۵'], ['۰۹۱۹ ••• ۲۲۳۰', 17, '۱۸:۴۰'], ['۰۹۳۰ ••• ۶۵۱۲', 26, '۰۹:۱۲'], ['۰۹۰۱ ••• ۷۷۴۸', 41, '۲۰:۳۱']];
+    const PD = [['۰۹۱۰ ••• ۳۹۵۴', 1], ['۰۹۳۶ ••• ۱۱۸۰', 6]];
+    RF.ok = test.rf === 'both' ? OK.map(([ph, n, t]) => ({ ph, date:d(n), t })) : [];
+    RF.pend = test.rf === 'none' ? [] : PD.map(([ph, n]) => ({ ph, date:d(n) }));
+    RF.c = 'd'; RF.s = 'v';
+  }
+  const rfSot = n => toFa(n * RF_SOT) + ' سوت طلا';
+  const RF_TICK = '<svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2C6.49 2 2 6.49 2 12C2 17.51 6.49 22 12 22C17.51 22 22 17.51 22 12C22 6.49 17.51 2 12 2ZM16.78 9.7L11.11 15.37C10.97 15.51 10.78 15.59 10.58 15.59C10.38 15.59 10.19 15.51 10.05 15.37L7.22 12.54C6.93 12.25 6.93 11.77 7.22 11.48C7.51 11.19 7.99 11.19 8.28 11.48L10.58 13.78L15.72 8.64C16.01 8.35 16.49 8.35 16.78 8.64C17.07 8.93 17.07 9.4 16.78 9.7Z" fill="currentColor"/></svg>';
+  const RF_CLOCK = '<svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21.25 12C21.25 6.89421 17.1058 2.75 12 2.75C6.89421 2.75 2.75 6.89421 2.75 12C2.75 17.1058 6.89421 21.25 12 21.25C17.1058 21.25 21.25 17.1058 21.25 12ZM22.75 12C22.75 17.9342 17.9342 22.75 12 22.75C6.06579 22.75 1.25 17.9342 1.25 12C1.25 6.06579 6.06579 1.25 12 1.25C17.9342 1.25 22.75 6.06579 22.75 12Z" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor"/> <path d="M10.8799 11.6094V7.50977C10.8799 7.09555 11.2157 6.75977 11.6299 6.75977C12.0441 6.75977 12.3799 7.09555 12.3799 7.50977V11.6094C12.3799 11.7629 12.439 11.9862 12.5693 12.2148C12.667 12.386 12.7819 12.5209 12.8887 12.6104L12.9922 12.6846L12.9941 12.6855L16.0938 14.5361C16.4494 14.7484 16.5658 15.2088 16.3535 15.5645C16.1411 15.9198 15.6807 16.0364 15.3252 15.8242L12.2256 13.9736C11.8182 13.7314 11.4898 13.351 11.2656 12.958C11.041 12.5641 10.8799 12.0858 10.8799 11.6094Z" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor"/></svg>';
+  const RF_CHEV = '<svg class="ico rf-chev" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.6882 6.31455C14.4893 6.11314 14.2194 6 13.938 6C13.6566 6 13.3868 6.11314 13.1878 6.31455L8.31069 11.2521C8.11176 11.4536 8 11.7268 8 12.0117C8 12.2966 8.11176 12.5698 8.31069 12.7712L13.1878 17.7088C13.3887 17.8998 13.6551 18.0042 13.9307 17.9999C14.2062 17.9955 14.4693 17.8828 14.6643 17.6856C14.8592 17.4884 14.9707 17.2221 14.9752 16.9431C14.9797 16.6641 14.8768 16.3943 14.6882 16.1908L10.5614 12.0117L14.6893 7.83364C14.8882 7.63218 15 7.35897 15 7.0741C15 6.78922 14.8872 6.51601 14.6882 6.31455Z" fill="currentColor"/></svg>';
+  FEATURE_INTROS.invite = { img:'assets/rf-hero-18ffe5.png', title:'هر دعوت موفق، <span>۱۰ سوت</span> طلا', sub:'دوستانتان را به زرپین دعوت کنید و برای هر دعوت موفق طلا جایزه بگیرید.', items:[
+    ['<svg class="ico" width="34" height="34" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15.25 12.9004C15.25 11.2244 14.9101 10.246 14.332 9.66797C13.754 9.08994 12.7756 8.75 11.0996 8.75H6.90039C5.22436 8.75 4.246 9.08994 3.66797 9.66797C3.08994 10.246 2.75 11.2244 2.75 12.9004V17.0996C2.75 18.7756 3.08994 19.754 3.66797 20.332C4.246 20.9101 5.22436 21.25 6.90039 21.25H11.0996C12.7756 21.25 13.754 20.9101 14.332 20.332C14.9101 19.754 15.25 18.7756 15.25 17.0996V12.9004ZM16.75 17.0996C16.75 18.9236 16.3895 20.3956 15.3926 21.3926C14.3956 22.3895 12.9236 22.75 11.0996 22.75H6.90039C5.07642 22.75 3.60439 22.3895 2.60742 21.3926C1.61045 20.3956 1.25 18.9236 1.25 17.0996V12.9004C1.25 11.0764 1.61045 9.60439 2.60742 8.60742C3.60439 7.61045 5.07642 7.25 6.90039 7.25H11.0996C12.9236 7.25 14.3956 7.61045 15.3926 8.60742C16.3895 9.60439 16.75 11.0764 16.75 12.9004V17.0996Z" fill="currentColor"/> <path d="M21.25 11.0996V6.90039C21.25 5.22436 20.9101 4.246 20.332 3.66797C19.754 3.08994 18.7756 2.75 17.0996 2.75H12.9004C11.2244 2.75 10.246 3.08994 9.66797 3.66797C9.08994 4.246 8.75 5.22436 8.75 6.90039V7.25H11.0996C12.9236 7.25 14.3956 7.61045 15.3926 8.60742C16.3895 9.60439 16.75 11.0764 16.75 12.9004V15.25H17.0996C18.7756 15.25 19.754 14.9101 20.332 14.332C20.9101 13.754 21.25 12.7756 21.25 11.0996ZM22.75 11.0996C22.75 12.9236 22.3895 14.3956 21.3926 15.3926C20.3956 16.3895 18.9236 16.75 17.0996 16.75H16C15.5858 16.75 15.25 16.4142 15.25 16V12.9004C15.25 11.2244 14.9101 10.246 14.332 9.66797C13.754 9.08994 12.7756 8.75 11.0996 8.75H8C7.58579 8.75 7.25 8.41421 7.25 8V6.90039C7.25 5.07642 7.61045 3.60439 8.60742 2.60742C9.60439 1.61045 11.0764 1.25 12.9004 1.25H17.0996C18.9236 1.25 20.3956 1.61045 21.3926 2.60742C22.3895 3.60439 22.75 5.07642 22.75 6.90039V11.0996Z" fill="currentColor"/></svg>', 'کد را بفرستید', 'دعوت‌نامه یا کد دعوت خود را برای دوستانتان بفرستید.'],
+    [RF_TICK.replace(/width="16" height="16"/, 'width="34" height="34"'), 'دوستتان طلا بخرد', 'دوست شما هنگام ثبت‌نام کد شما را وارد می‌کند و در زرپین طلا می‌خرد.'],
+    ['<svg class="ico" width="34" height="34" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M17.2799 22.2496H6.71985C5.13985 22.2496 3.85986 20.9696 3.85986 19.3896V13.0596C3.85986 12.6496 4.19986 12.3096 4.60986 12.3096H19.3899C19.7999 12.3096 20.1399 12.6496 20.1399 13.0596V19.3896C20.1399 20.9696 18.8599 22.2496 17.2799 22.2496ZM5.35986 13.8096V19.3896C5.35986 20.1396 5.96985 20.7496 6.71985 20.7496H17.2799C18.0299 20.7496 18.6399 20.1396 18.6399 19.3896V13.8096H5.35986Z" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor"/> <path d="M19.39 13.8103H4.60999C3.02999 13.8103 1.75 12.6803 1.75 11.3003V9.54027C1.75 8.16027 3.02999 7.03027 4.60999 7.03027H19.39C20.97 7.03027 22.25 8.16027 22.25 9.54027V11.3003C22.25 12.6803 20.97 13.8103 19.39 13.8103ZM4.60999 8.53027C3.86999 8.53027 3.25 8.99027 3.25 9.54027V11.3003C3.25 11.8503 3.86986 12.3096 4.60986 12.3096H19.3899C20.1299 12.3096 20.75 11.8503 20.75 11.3003V9.54027C20.75 8.99027 20.13 8.53027 19.39 8.53027H4.60999Z" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor"/> <path d="M10.7301 8.52957C10.3201 8.52957 9.90006 8.46957 9.49006 8.38957C7.88006 8.07957 6.57009 6.97957 6.15009 5.58957C5.82009 4.48957 6.09009 3.40957 6.90009 2.60957C7.70009 1.81957 8.77005 1.56956 9.85005 1.89956C11.22 2.32956 12.3101 3.64957 12.6101 5.27957C12.7901 6.25957 12.8901 7.35958 12.2301 8.01958C11.8401 8.39958 11.3001 8.52957 10.7301 8.52957ZM8.93006 3.24957C8.62006 3.24957 8.28008 3.34957 7.95008 3.66957C7.43008 4.17957 7.47009 4.74956 7.58009 5.14956C7.84009 6.01957 8.70009 6.70957 9.77009 6.91957C10.9501 7.14957 11.15 6.96958 11.16 6.95958C11.17 6.94958 11.3501 6.74957 11.1301 5.55957C10.9301 4.47957 10.2401 3.59957 9.39008 3.33957C9.26008 3.27957 9.10006 3.24957 8.93006 3.24957Z" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor"/> <path d="M13.27 8.53004C12.7 8.53004 12.16 8.40005 11.77 8.02005C11.1 7.35005 11.2 6.26004 11.39 5.28004C11.69 3.66004 12.78 2.33004 14.15 1.90004C15.23 1.56004 16.2999 1.82004 17.0999 2.61004C17.9099 3.41004 18.1799 4.49004 17.8499 5.59004C17.4299 6.98004 16.12 8.08004 14.51 8.39004C14.1 8.46004 13.67 8.53004 13.27 8.53004ZM15.07 3.25004C14.9 3.25004 14.7399 3.28005 14.5999 3.33005C13.7499 3.60005 13.07 4.47005 12.86 5.55005C12.63 6.74005 12.82 6.95004 12.83 6.95004C12.84 6.95004 13.0399 7.14005 14.2199 6.91005C15.2899 6.70005 16.1499 6.01004 16.4099 5.14004C16.5299 4.75004 16.56 4.17005 16.04 3.66005C15.72 3.35005 15.38 3.25004 15.07 3.25004Z" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor"/></svg>', 'طلا جایزه بگیرید', '۱۰ سوت طلای آب‌شده به کیف پول شما واریز می‌شود. دوستتان هم طلا جایزه می‌گیرد.'] ] };
+  FAQS.invite = { title:'پرسش‌های متداول', items:[
+    { q:'دعوت موفق چیست؟', a:'دعوتی که دوست شما با کد دعوت شما در زرپین ثبت‌نام کند، احراز هویت را تمام کند و طلا بخرد.' },
+    { q:'جایزه هر دعوت موفق چقدر است؟', a:'۱۰ سوت (۰٫۰۱ گرم) طلای آب‌شده برای هر دعوت موفق. دوست شما هم طلا جایزه می‌گیرد.' },
+    { q:'جایزه کی و کجا واریز می‌شود؟', a:'بعد از اولین خرید دوستتان، جایزه به کیف پول طلای شما واریز می‌شود و در تاریخچه کیف پول، تب «واریز» با عنوان «جایزه دعوت دوست» نمایش داده می‌شود.' },
+    { q:'دعوت معلق یعنی چه؟', a:'دوست شما با کد شما ثبت‌نام کرده ولی هنوز طلا نخریده است. با اولین خرید او، دعوت موفق می‌شود و جایزه را می‌گیرید.' },
+    { q:'سقفی برای تعداد دعوت‌ها هست؟', a:'خیر. برای هر دعوت موفق جداگانه جایزه می‌گیرید.' },
+    { q:'دوستم کد دعوت را کجا وارد کند؟', a:'در مرحله «کد معرف» هنگام ثبت‌نام در زرپین. بعد از پایان ثبت‌نام، کد دعوت دیگر قابل وارد کردن نیست.' } ] };
+  renderIntro($('#rfIntro'), 'invite');
+  function renderRf(){
+    const empty = !RF.ok.length && !RF.pend.length;
+    $('#rfFull').hidden = empty; $('#rfEmpty').hidden = !empty; $('#rfFoot').hidden = empty;
+    $('#rfWrap').classList.toggle('is-empty', empty);
+    const meta = (RF.ok.length ? `<span class="rf-ok">${RF_TICK}${toFa(RF.ok.length)} دعوت موفق</span>` : '') + (RF.ok.length && RF.pend.length ? '<i class="rf-sep"></i>' : '')
+      + (RF.pend.length ? `<span class="rf-pd">${RF_CLOCK}${toFa(RF.pend.length)} دعوت معلق</span>` : '');
+    $('#rfSum').innerHTML = `<span class="rf-chip"><img src="${RF_GIFT}" alt="" width="56" height="56"></span><span class="rf-st"><b>${RF.ok.length ? rfSot(RF.ok.length) + ' جایزه گرفته‌اید' : 'هنوز جایزه‌ای نگرفته‌اید'}</b><span class="rf-meta">${meta}</span></span>${RF_CHEV}`;
+  }
+  function renderRfHist(){
+    $('#rhSum').innerHTML = srow('دعوت موفق', toFa(RF.ok.length) + ' نفر') + srow('دعوت معلق', toFa(RF.pend.length) + ' نفر')
+      + srow('جایزه دریافتی', RF.ok.length ? `<span class="ok">${rfSot(RF.ok.length)}</span>` : '۰ سوت');
+    const pd = RF.pend.map(p => `<div class="dp-ev rf-ev"><div><b>${rfPh(p.ph)}</b><small>ثبت‌نام ${jFmt(p.date)}</small></div><em class="dp-badge wait">در انتظار خرید</em></div>`).join('');
+    const ok = RF.ok.map(p => `<div class="dp-ev rf-ev"><div><b>${rfPh(p.ph)}</b><small>${jFmtT(p.date, p.t)}</small></div><span>+${toFa(RF_SOT)} سوت</span></div>`).join('');
+    $('#rhList').innerHTML = (pd ? `<p class="do-h">دعوت‌های معلق</p><div class="dp-hist">${pd}</div>` : '') + (ok ? `<p class="do-h">جوایز دریافت‌شده</p><div class="dp-hist">${ok}</div>` : '');
+  }
+  function openRf(){
+    if (gate(openRf)) return;
+    $$('.modal.open').forEach(closeModal);
+    renderRf(); $('#rfWrap').scrollTop = 0; stGo('invite');
+  }
+  function openRfHist(){ renderRfHist(); $('#rhWrap').scrollTop = 0; stGo('inviteHist'); }
+  function renderShare(){
+    const k = RF.s + RF.c;
+    $('#rfCard').src = RF_CARDS[k]; $('#rfDl').href = RF_CARDS[k];
+    $('#rfPrev').dataset.s = RF.s;
+    $$('#rfColors .rf-dot').forEach(b => { const on = b.dataset.c === RF.c; b.classList.toggle('on', on); b.setAttribute('aria-checked', on); });
+    $$('#rfShapes button').forEach(b => b.classList.toggle('on', b.dataset.s === RF.s));
+  }
+  function openShare(){ renderShare(); openModal($('#rfShareModal')); }
+  Object.assign(screens, { invite:$('#screenInvite'), inviteHist:$('#screenInviteHist') });
+  $$('[data-rf]').forEach(b => b.addEventListener('click', openRf));
+  $('#mnInvite').addEventListener('click', () => { closeModal(menuModal); setTimeout(openRf, 180); });
+  $('#rfSum').addEventListener('click', openRfHist);
+  $$('.rf-faq').forEach(b => b.addEventListener('click', () => openFaq('invite')));
+  $$('[data-rfshare]').forEach(b => b.addEventListener('click', openShare));
+  $$('[data-rfcopy]').forEach(b => b.addEventListener('click', () => { try { navigator.clipboard.writeText(RF_CODE); } catch {} showToast(OK_ICON + '<span>کد دعوت کپی شد</span>'); }));
+  $('#rfColors').addEventListener('click', e => { const b = e.target.closest('.rf-dot'); if (b){ RF.c = b.dataset.c; renderShare(); } });
+  $('#rfShapes').addEventListener('click', e => { const b = e.target.closest('button'); if (b){ RF.s = b.dataset.s; renderShare(); } });
+  $('#rfDl').addEventListener('click', () => showToast(OK_ICON + '<span>تصویر دعوت‌نامه ذخیره شد</span>'));
+  $('#rfText').addEventListener('click', () => { try { navigator.clipboard.writeText(RF_TEXT); } catch {} showToast(OK_ICON + '<span>متن دعوت کپی شد</span>'); });
+  const rfSet = v => { test.rf = v; syncTp(); resetRf(); };
+  Object.assign(JUMPS, {
+    rfNone:     () => { rfSet('none'); openRf(); },
+    rfPend:     () => { rfSet('pend'); openRf(); },
+    rf:         () => { rfSet('both'); openRf(); },
+    rfHist:     () => { JUMPS.rf(); setTimeout(openRfHist, 350); },
+    rfHistPend: () => { JUMPS.rfPend(); setTimeout(openRfHist, 350); },
+    rfShare:    () => { JUMPS.rf(); setTimeout(openShare, 350); },
+    rfFaq:      () => { JUMPS.rf(); setTimeout(() => openFaq('invite'), 350); },
+  });
+  resetRf();
+
   const tpJump = $('#tpJump');
   tpJump.addEventListener('change', () => {
     const k = tpJump.value; tpJump.selectedIndex = 0; tpJump.blur();
@@ -4816,7 +4904,7 @@
 
   /* ---------- test panel: switches, per-feature jump lists, section summaries ---------- */
   (() => {
-    const SEC_OF = v => /^(dlvShip|dlvAddr|dlvRcp|dlvNoCity|addr)/.test(v) ? 'ship' : v.startsWith('ci') ? 'credit' : v.startsWith('loan') ? 'loan' : v.startsWith('api') ? 'api' : v.startsWith('dlv') ? 'dlv'
+    const SEC_OF = v => /^(dlvShip|dlvAddr|dlvRcp|dlvNoCity|addr)/.test(v) ? 'ship' : v.startsWith('ci') ? 'credit' : v.startsWith('loan') ? 'loan' : v.startsWith('api') ? 'api' : v.startsWith('rf') ? 'invite' : v.startsWith('dlv') ? 'dlv'
       : /^(st[A-Z]|stake$|deposit|yields)/.test(v) ? 'stake'
       : ['trade','tradeSell','tradeSilver','tradeSilverSell','alert','alertList','alertHit','silverIntro','tradeTyping','tradeMin','tradeLimit','rules','limitInfo','metal','tradeConfirm','tradeTopup','buyWork','buyOk','buyFail','payFail'].includes(v) ? 'trade' : 'general';
     const master = $('#tpJump');
@@ -4976,6 +5064,8 @@
     ['dlvInv',    'Delivery/Invoice',     () => JUMPS.dlvInv()],
     ['dlvTrack',  'Delivery/Tracking',    () => JUMPS.dlvPrep()],
     ['dlvCancel', 'Delivery/Cancel',      () => JUMPS.dlvCancel()],
+    ['invite',    'Invite',               () => JUMPS.rf()],
+    ['inviteHist','Invite/History',       () => JUMPS.rfHist()],
     ['api',       'Api',                  () => JUMPS.api()],
     ['apiForm',   'Api/New',              () => JUMPS.apiNew()],
     ['apiKeys',   'Api/Keys',             () => JUMPS.apiKeys()],

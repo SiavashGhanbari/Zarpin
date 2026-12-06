@@ -74,6 +74,7 @@
 - **تحویل:** `DSTAT`، `test.dlv`، `test.dlvShip`، `renderTrack`، `renderShipTrack`، `dlCodeBox`، `dlFoot`، `openDetails(inv)`، `dlCalc`، `renderInv`، `resetDlv`، `shipMock`، `SHIP_BASE`، `INS_PER_M`، `insOf`، `#screenDlOrders`، `#screenDlRcp`، `#rcOkModal`، `DL_DRONE`، `dlvEvents()`
 - **وام:** `LN_FEES`، `PROVIDERS`، `test.loan`، `test.bank`، `test.loanPx`، `test.loanHealth`
 - **خرید قسطی:** بخش `10b) خرید قسطی`، پیشوند `ci`
+- **دعوت دوست:** بخش `R) دعوت دوست`، پیشوند `rf`: `test.rf` (none / pend / both)، `RF`، `resetRf`، `renderRf`، `renderRfHist`، `openRf`، `openShare`، `RF_CARDS`، `#screenInvite`، `#screenInviteHist`، `#rfShareModal`، ورودی‌ها با `data-rf`، مسیرها `Invite` و `Invite/History`
 
 ## ۵. ابزار تست
 
