@@ -35,7 +35,7 @@
 ### پیش‌نمایش، Storybook و فیگما
 - **پیش‌نمایش خصوصی claude.ai:** `https://claude.ai/artifact/Ewmx28zbrmRAZazrJZX6rX`
   - slug: `70ecaaae-a75c-4042-8cb5-9240b4a9fcfc`
-  - آخرین نسخه: `1796131721-9ab9`
+  - آخرین نسخه: `1796536309-1caf`
   - انتشار با `publish_files` و `as: index.html`
 - **Storybook:** سورس در `storybook/` و خروجی ساخته‌شده در `ds/` است.
   - ساخت: `cd storybook && pnpm run build-storybook`
@@ -74,7 +74,7 @@
 | `404.html` | مسیریابی SPA برای GitHub Pages |
 | `ds/` | Storybook ساخته‌شده (لینک `/ds/`) |
 | `storybook/` | سورس دیزاین سیستم: `src/ds/components.css`، `src/components`، `src/patterns` |
-| `flow.html` | فلوچارت (قدیمی) |
+| `flow.html` | فلوچارت همه‌ی فلوها (Mermaid). به‌روز تا ۱۵ آذر. **با هر تغییر فلو در اپ، همین فایل هم در همان commit آپدیت شود.** لینک: `/Zarpin/flow.html` |
 | `zarpin-api-docs.html` | مستندات API که از صفحه‌ی «مدیریت API» لینک شده |
 | `راهنما.txt` / `README.md` | راهنمای تست. کد تأیید همه‌جا `123456` است. |
 
@@ -279,6 +279,7 @@ await pg.screenshot(path=..., clip={'x':462,'y':20,'width':376,'height':812})   
 
 | مشکل | علت | راه‌حل یا نتیجه |
 |---|---|---|
+| بعد از جدا کردن فایل‌ها، تصویرها روی مسیرهای تودرتو (مثل `/Delivery/Tracking`) لود نمی‌شدند | روتر آدرس را با `replaceState` عوض می‌کند و مسیر نسبی `assets/…` نسبت به آدرس جدید حساب می‌شد | `<base href="./">` در `<head>` (آدرس پایه را ثابت نگه می‌دارد). تست: Playwright با `route` روی یک دامنه‌ی جعلی `https://t.local/Zarpin/`، چون تست با `file://` این را نشان نمی‌داد. |
 | یک patch فوتر و بخشی از صفحه را پاک کرد | regex غیرحریص `.*?</div>\n…</div>` تا بلوک بعدی جلو رفت | `git checkout`، بعد لنگر دقیق‌تر. **بعد از هر patch `git diff --stat` را ببین.** |
 | امپتی استیت روی لیست هم دیده می‌شد | `display:flex` روی `[hidden]` غلبه کرد | `X[hidden]{display:none}` (قاعده‌ی ۴.۱) |
 | فیلدهای فرم مونواسپیس شدند | استایل `.api-field.ltr` مال صفحه‌ی API بود | override با `.adf` (قاعده‌ی ۴.۱) |
