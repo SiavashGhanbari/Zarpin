@@ -2,7 +2,7 @@
 
 > این فایل برای شروع یک گفت‌وگوی تازه است. **اول همین را کامل بخوان**، بعد `DEV-NOTES.md` را برای جزئیات فنی (push، تست، اسم تابع‌ها، باگ‌های گذشته).
 > صاحب پروژه: سیاوش (Senior Product Designer زرپین). **جواب‌ها فارسی و کوتاه باشد.**
-> آخرین به‌روزرسانی: ۱۵ آذر ۱۴۰۵ (دعوت دوست)
+> آخرین به‌روزرسانی: ۱۶ آذر ۱۴۰۵ (Text Field در فیگمای دیزاین سیستم)
 
 **این فایل دو بخش دارد:**
 - **بخش ۱: قاعده‌های کلی.** هر چیزی که در کل اپ یکسان است. هر فلوی تازه باید با همین‌ها ساخته شود.
@@ -20,7 +20,8 @@
 |---|---|---|
 | **پروتوتایپ HTML** | https://siavashghanbari.github.io/Zarpin/ (مخزن `SiavashGhanbari/Zarpin`) | همه‌ی فلوها و حالت‌ها روی گوشی، با پنل تست. داده نمونه است. |
 | **Storybook دیزاین سیستم** | https://siavashghanbari.github.io/Zarpin/ds/ (سورس `storybook/`) | توکن‌ها، کامپوننت‌ها و الگوها در کد |
-| **فیگما** | فایل `DIFrEqQfFrJY6SGK7bN8XX` | کتابخانه‌ی Zarpin DS و بوردهای فلو |
+| **فیگما** | فایل `DIFrEqQfFrJY6SGK7bN8XX` | بوردهای فلو |
+| **فیگمای دیزاین سیستم** | فایل «Zarpin — Design System» `QiMNwDbc3gNGNJ6S2WXdJS` | کتابخانه‌ی کامپوننت‌ها. لینک هر کامپوننت در `storybook/src/ds/figma.js` است. |
 | **فلوچارت** | `flow.html` (لینک `/Zarpin/flow.html`) | نقشه‌ی همه‌ی فلوها با Mermaid |
 
 **قاعده‌ی هم‌زمانی:** با هر تغییر فلو در اپ، `flow.html` در همان commit آپدیت می‌شود. اگر فلو در فیگما هم بورد دارد، بورد هم باید به‌روز شود یا در «سؤال‌های باز» یادداشت شود.
@@ -50,6 +51,14 @@
   - Display، Heading، Title، Label، Body، Caption، هر کدام در سه اندازه (Large / Medium / Small)
   - عنوان صفحه و بخش: Title یا Label/Large/Bold. متن معمولی: Body/Medium. توضیح کوچک: Body/Small یا Caption.
 - **تم:** اپ همیشه روشن است.
+
+### کامپوننت‌های فیگمای دیزاین سیستم
+- **قالب هر کامپوننت‌ست:** پس‌زمینه‌ی `background/page`، حاشیه‌ی بنفش خط‌چین (۱۰/۵)، گوشه‌ی ۵. اسم پراپرتی‌ها مثل Button: بولین با اسم خود بخش («Leading Icon») و پراپرتی وابسته با «⤷» («⤷ Leading Icon Swap»).
+- **Text Field** (صفحه‌ی Inputs، ست `3065:594`، هم‌ارز `textField` در Storybook):
+  - واریانت‌ها: `State` = Empty / Focused / Filled / Error / Disabled و `Direction` = RTL / LTR (برای شماره، کد و IP: LTR).
+  - پراپرتی‌ها: Label، Value (در Empty همان placeholder)، Help + ⤷ Help Text، Leading Icon + ⤷ Leading Icon Swap، Suffix + ⤷ Suffix Text، Action (دکمه‌ی Tonal LG کنار باکس).
+  - باکس ۵۲px، گوشه‌ی ۱۶، padding افقی ۱۶. فوکوس: `background/page` و حاشیه‌ی ۱.۵ `content/primary`. خطا: `action/danger-subtle/bg` و حاشیه‌ی `action/danger/bg`، متن راهنما `content/danger`.
+  - فریم «Text Field — Examples» کنار ست، همان نمونه‌های Storybook (States، WithAction، WithSuffix) را دارد.
 
 ### آیکن و تصویر
 - آیکن‌ها از کتابخانه با همان اسم فیگما (`storybook/src/ds/icons/`).

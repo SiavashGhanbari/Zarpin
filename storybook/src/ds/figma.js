@@ -10,7 +10,7 @@ export const figma = {
   'Bank logos': '2227-11925',
   Button: '1296-2163',
   'Icon button': '2068-9011',
-  'Text field': '2264-1726',
+  'Text field': '3065-594',
   Tag: '1870-3021',
   Checkbox: '2497-2',
   Radio: '2493-37',
