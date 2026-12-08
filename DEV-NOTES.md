@@ -8,7 +8,7 @@
   - remote هنوز آدرس قدیمی `.../zarpin` (حروف کوچک) است و push با همین کار می‌کند. عوض کردن remote را سیستم اجازه نداد؛ دوباره امتحان نکن.
 - **شاخه‌ها:** `design-system` شاخه‌ی کار است. GitHub Pages از `main` ساخته می‌شود. هر دو هم‌سطح‌اند.
 - **پیش‌نمایش خصوصی claude.ai:** `https://claude.ai/artifact/Ewmx28zbrmRAZazrJZX6rX`
-  - slug: `70ecaaae-a75c-4042-8cb5-9240b4a9fcfc`، آخرین نسخه: `1796735520-6e33`
+  - slug: `70ecaaae-a75c-4042-8cb5-9240b4a9fcfc`، آخرین نسخه: `1796736688-2c8a`
   - انتشار با `publish_files` و `as: index.html`
 - **Storybook:** `cd storybook && pnpm run build-storybook`، بعد `storybook-static` را در `ds/` کپی کن. مسیرها نسبی‌اند.
 
