@@ -3829,7 +3829,7 @@ button.wal-card.wal-toman{border:1px solid var(--border-subtle)}   /* same borde
 .rf-code{display:flex; align-items:center; gap:8px; height:48px; padding:0 8px 0 16px; border:1px solid var(--border-default); border-radius:24px; background:var(--background-page); margin-bottom:12px}
 .rf-code-k{flex:1; font-size:var(--font-size-label-small); line-height:var(--line-height-label-small); font-weight:600; color:var(--content-tertiary)}
 .rf-code-v{font-size:var(--font-size-label-large); line-height:var(--line-height-label-large); font-weight:700; color:var(--content-primary); letter-spacing:.04em}
-.rf-copy{flex:none; height:30px; padding:0 12px; border:0; border-radius:15px; background:var(--action-primary-bg); color:var(--action-primary-fg); font:inherit; font-size:var(--font-size-label-small); line-height:var(--line-height-label-small); font-weight:600; cursor:pointer}
+.rf-copy{flex:none; height:24px; padding:0 8px; border:0; border-radius:12px; background:var(--action-secondary-bg); color:var(--action-secondary-fg); font:inherit; font-size:var(--font-size-label-small); line-height:var(--line-height-label-small); font-weight:600; cursor:pointer}
 .rf-copy:active{opacity:.85}
 #rfEmpty .rf-code{align-self:stretch; margin:24px 0 0}
 #rfEmpty .dp-empty-btn{margin-top:12px}
@@ -3860,16 +3860,29 @@ button.wal-card.wal-toman{border:1px solid var(--border-subtle)}   /* same borde
 .rf-st b > span{font-weight:600; color:var(--content-secondary)}
 .rf-tot{background:var(--background-surface); border-radius:16px; padding:4px 16px}
 .rf-tot .sr + .sr{border-top:0}
+.rf-tot{padding:8px 16px}
 #rhList .dp-hist{margin-top:8px}
 #rhList .dp-hempty{margin-top:48px}
-.rf-camp .rf-hero{margin:-16px calc(var(--gutter) * -1) 0; padding:0}
-.rf-camp .rf-hero img{width:100%; height:auto; object-fit:cover}
-.rf-camp .rf-hero h2{margin-top:-40px; font-size:var(--font-size-heading-medium); line-height:var(--line-height-heading-medium); position:relative}
-.rf-camp .rf-hero p{max-width:260px; font-size:var(--font-size-body-medium); line-height:var(--line-height-body-medium); font-weight:600; color:var(--content-primary)}
-.rf-camp #rfIntro .in-img{width:100%; max-width:none; margin-bottom:0}
+/* campaign «دو سوت، دو دوست»: the image runs under a see-through header (Figma) */
+.rf.rf-camp{padding-top:0}
+.rf-camp .app-header{position:absolute; top:0; left:0; right:0; height:calc(56px + var(--st)); padding-top:var(--st); background:var(--components-bottom-nav-bg); -webkit-backdrop-filter:blur(20px); backdrop-filter:blur(20px)}
+.rf-camp .page-scroll{padding-top:0}
+.rf-camp .rf-hero{position:relative; margin:0 calc(var(--gutter) * -1); padding:calc(var(--st) + 244px) var(--gutter) 0; background:var(--background-page) url(assets/rf-camp-page-cf1541.webp) center top / 100% auto no-repeat}
+.rf-camp .rf-hero img{display:none}
+.rf-camp .rf-hero h2{margin-top:0; font-size:var(--font-size-heading-medium); line-height:var(--line-height-heading-medium)}
+.rf-camp .rf-hero p{max-width:270px; margin-top:8px; font-size:var(--font-size-body-medium); line-height:var(--line-height-body-medium); font-weight:600; color:var(--content-primary)}
 .rf-camp .rf-sum{margin-top:24px}
+.rf-sum[hidden]{display:none}
 .rf-steps{list-style:none; margin:16px 0 0; padding:0; display:flex; flex-direction:column; gap:16px}
 .rf-steps[hidden]{display:none}
-.rf-steps li{display:flex; align-items:center; gap:12px; font-size:var(--font-size-label-medium); line-height:var(--line-height-label-medium); font-weight:600; color:var(--content-primary)}
+.rf-steps li{display:flex; align-items:center; gap:12px; color:var(--content-primary)}
+.rf-stx{display:flex; flex-direction:column; gap:4px}
+.rf-stx b{font-size:var(--font-size-label-medium); line-height:var(--line-height-label-medium); font-weight:600}
+.rf-stx small{font-size:var(--font-size-label-small); line-height:var(--line-height-label-small); font-weight:600; color:var(--content-secondary)}
+.rf-steps.full{margin-top:36px; gap:24px}
+.rf-steps.full .rf-sic{width:40px; height:40px}
 .rf-sic{flex:none; width:36px; height:36px; border-radius:50%; background:var(--background-surface); display:grid; place-items:center; color:var(--content-primary)}
 .device:not(.camp-invite) .camp-rf{display:none}
+.device:not(.camp-invite) .camp-rf{display:none !important}
+.cbanner.sv-banner.camp-rf{background:var(--background-surface)}
+.sv-wide.camp-rf{background:var(--background-surface)}

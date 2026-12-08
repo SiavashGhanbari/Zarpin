@@ -1,4 +1,4 @@
-import{u as c,j as n,M as r}from"./blocks-CjHJjycs.js";import"./preload-helper-PPVm8Dsz.js";import"./iframe-BjPBUKjb.js";function o(e){const s={code:"code",h1:"h1",h2:"h2",li:"li",p:"p",strong:"strong",ul:"ul",...c(),...e.components};return n.jsxs(n.Fragment,{children:[n.jsx(r,{title:"Introduction"}),`
+import{u as c,j as n,M as r}from"./blocks-B9b8h2rX.js";import"./preload-helper-PPVm8Dsz.js";import"./iframe-BTY1E2Yh.js";function o(e){const s={code:"code",h1:"h1",h2:"h2",li:"li",p:"p",strong:"strong",ul:"ul",...c(),...e.components};return n.jsxs(n.Fragment,{children:[n.jsx(r,{title:"Introduction"}),`
 `,n.jsxs("div",{dir:"rtl",lang:"fa",children:[n.jsx(s.h1,{id:"دیزاینسیستم-زرپین",children:"دیزاین‌سیستم زرپین"}),n.jsxs(s.p,{children:["این Storybook ",n.jsx(s.strong,{children:"منبع اصلی"})," دیزاین‌سیستم اپ است. اپ (",n.jsx(s.code,{children:"index.html"}),") از روی همین ساخته می‌شود."]}),n.jsx(s.h2,{id:"چی-کجاست",children:"چی کجاست"}),n.jsxs(s.p,{children:[`| بخش | فایل | توضیح |
 |---|---|---|
 | توکن‌ها (رنگ، تایپ، فونت) | `,n.jsx(s.code,{children:"storybook/tokens/tokens.css"}),` | فقط همین‌جا ویرایش شود |
