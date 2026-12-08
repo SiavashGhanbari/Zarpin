@@ -3230,9 +3230,14 @@ button.wal-toman:active{background:var(--background-surface)}
 .api-foot .btn{margin:0}
 .api-max{display:flex; gap:8px; margin:0 0 12px; padding:10px 12px; border-radius:12px; background:var(--components-snackbar-warning-bg); border:1px solid var(--components-snackbar-warning-border); font-size:var(--font-size-body-small); line-height:var(--line-height-body-small); color:var(--components-snackbar-warning-fg); animation:ipIn var(--dur-base) var(--ease-out) both}
 .api-max[hidden]{display:none}
-.api-ipbox{margin-top:12px; animation:ipIn var(--dur-base) var(--ease-out) both}
-.api-ipbox[hidden]{display:none}
-.api-tag.open-ip{font-family:inherit; font-weight:600; background:var(--components-tag-red-bg); color:var(--components-tag-red-label)}
+.api-lblrow{display:flex; align-items:center; justify-content:space-between; gap:12px; margin:14px 0 8px}
+.api-lblrow .api-lbl{margin:0}
+.agree.api-nolim{min-height:0; margin:0; padding:0; border:0; align-items:center; font-size:var(--font-size-label-small); line-height:var(--line-height-label-small); color:var(--content-secondary)}
+.agree.api-nolim .box{width:18px; height:18px}
+.api-field.dis{cursor:default; opacity:.45; box-shadow:none}
+.api-field.dis .api-ph, .api-field.dis .api-val{color:var(--content-disabled)}
+.api-ips.dis{opacity:.4; pointer-events:none}
+.api-tag.open-ip{font-family:inherit}
 .ak-meta li.ak-open{direction:rtl; text-align:right; font-family:inherit; color:var(--components-tag-red-label); background:var(--components-tag-red-bg)}
 .api-max .ico{flex:none; margin-top:1px} .api-max b{font-weight:600}
 .api-foot .btn:disabled{background:var(--background-raised); color:var(--content-disabled)}
