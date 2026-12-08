@@ -3300,6 +3300,7 @@
   const ipOpen = new Set();                                // cards whose IP list is expanded
   const ipTogLabel = (open, n) => open ? 'نمایش کمتر' : `${toFa(n)} مورد دیگر`;
   function ipTags(k){
+    if (!k.ips.length) return `<div class="api-ips"><span>IPهای مجاز</span><div class="api-tags"><span class="api-tag open-ip">بدون محدودیت، از هر IP</span></div></div>`;
     const open = ipOpen.has(k.id), many = k.ips.length > IP_SHOW;
     const tog = !many ? '' : `<button type="button" class="api-tag more" data-ipt="${k.id}" aria-expanded="${open}">${ipTogLabel(open, k.ips.length - IP_SHOW)}</button>`;
     return `<div class="api-ips"><span>IPهای مجاز <small>(${toFa(k.ips.length)})</small></span><div class="api-tags${open ? ' open' : ''}">${k.ips.map((v, i) => `<bdi class="api-tag${i >= IP_SHOW ? ' x' : ''}" dir="ltr">${v}</bdi>`).join('')}${tog}</div></div>`;
@@ -3356,7 +3357,8 @@
     $('#afIpErr').textContent = err; $('#afIpErr').hidden = !err; $('#afIp').classList.toggle('bad', !!err);
     $('#afIpAdd').disabled = !chk.v || dup || full;
     $('#afIps').innerHTML = API.ips.map((v, i) => `<span class="api-badge"><bdi dir="ltr">${v}</bdi><button type="button" data-rm="${i}" aria-label="حذف ${v}"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M17.4697 5.46967C17.7626 5.17678 18.2374 5.17678 18.5303 5.46967C18.8232 5.76256 18.8232 6.23732 18.5303 6.53022L13.0606 11.9999L18.5303 17.4697C18.8232 17.7626 18.8232 18.2373 18.5303 18.5302C18.2374 18.8231 17.7626 18.8231 17.4697 18.5302L12 13.0605L6.53028 18.5302C6.23738 18.8231 5.76262 18.8231 5.46973 18.5302C5.17684 18.2373 5.17684 17.7626 5.46973 17.4697L10.9395 11.9999L5.46973 6.53022C5.17684 6.23732 5.17684 5.76256 5.46973 5.46967C5.76262 5.17678 6.23738 5.17678 6.53028 5.46967L12 10.9394L17.4697 5.46967Z" fill="currentColor"/></svg></button></span>`).join('');
-    $('#afBtn').disabled = !API.name.trim() || !API.ips.length;
+    $('#afBtn').disabled = !API.name.trim();                // IPs are optional: none = usable from anywhere
+    $('#afNoIp').hidden = API.ips.length > 0;
     $('#afTrade').classList.toggle('on', API.trade); $('#afTrade').setAttribute('aria-checked', String(API.trade));
   }
   // permissions: read is fixed on; trade is the user's choice
@@ -3370,7 +3372,7 @@
   registerInput(afNameIn, 'alpha', k => { if (k === 'done') return closeKb(); API.name = (k === 'del' ? API.name.slice(0, -1) : API.name + k).slice(0, 30); renderForm(); });
   inputs.get(afNameIn).lang = 'fa';
   afNameIn.addEventListener('input', () => { API.name = afNameIn.value.slice(0, 30); renderForm(); });
-  registerInput(afIpIn, 'alpha', k => { if (k === 'done') return addIp(); API.ipErr = ''; API.ip = k === 'del' ? API.ip.slice(0, -1) : (API.ip + (k === ' ' ? '' : k)).slice(0, 33); renderForm(); });
+  registerInput(afIpIn, 'alpha', k => { if (k === 'done'){ if (!API.ip) return closeKb(); addIp(); if (!API.ipErr) closeKb(); return; } API.ipErr = ''; API.ip = k === 'del' ? API.ip.slice(0, -1) : (API.ip + (k === ' ' ? '' : k)).slice(0, 33); renderForm(); });
   inputs.get(afIpIn).start = '123';
   afIpIn.addEventListener('input', () => { API.ipErr = ''; API.ip = afIpIn.value.replace(/\s/g, '').slice(0, 33); renderForm(); });
   [['afName', afNameIn], ['afIp', afIpIn]].forEach(([w, inp]) => {
@@ -3401,7 +3403,7 @@
     API.fresh = k;
     $('#akTitle').innerHTML = `کلید «<bdi>${k.title}</bdi>» ساخته شد`;
     $('#akKey').textContent = k.key; $('#akSecret').textContent = k.secret;
-    $('#akMeta').innerHTML = `<span>دسترسی‌ها</span><ul class="ak-perms"><li>${k.trade ? 'خواندن و معامله' : 'فقط خواندن'}</li></ul><span>IPهای مجاز</span><ul>${k.ips.map(v => `<li><bdi dir="ltr">${v}</bdi></li>`).join('')}</ul>`;
+    $('#akMeta').innerHTML = `<span>دسترسی‌ها</span><ul class="ak-perms"><li>${k.trade ? 'خواندن و معامله' : 'فقط خواندن'}</li></ul><span>IPهای مجاز</span><ul>${k.ips.length ? k.ips.map(v => `<li><bdi dir="ltr">${v}</bdi></li>`).join('') : '<li class="ak-open">بدون محدودیت، از هر IP</li>'}</ul>`;
     $('#screenApiKeys .api-body').scrollTop = 0;
     if (state.screen === 'apiForm') go('apiKeys');          // replaces the form: back from here = the list
     else stGo('apiKeys');
@@ -4737,6 +4739,9 @@
     apiEmpty:    () => { forceStake(); setTest('apis', 'none'); openApi(); },
     apiMax:      () => { forceStake(); setTest('apis', 'some'); API.keys.unshift(mkKey('ربات آربیتراژ', ['5.160.218.7'], true)); openApi(); },
     apiNew:      () => { forceStake(); openApi(); setTimeout(() => openApiForm(null), 450); },
+    apiOpen:     () => { forceStake(); setTest('apis', 'some'); API.keys.unshift(mkKey('ربات قیمت', [], false)); renderApi(); openApi(); },
+    apiNoIp:     () => { forceStake(); openApi(); setTimeout(() => { openApiForm(null); API.name = 'ربات قیمت'; renderForm(); }, 450); },
+    apiKeysOpen: () => { forceStake(); setTest('apis', 'some'); openApi(); setTimeout(() => { const k = mkKey('ربات قیمت', [], false); API.keys.unshift(k); renderApi(); showKeys(k); }, 450); },
     apiKeys:     () => { forceStake(); setTest('apis', 'some'); openApi(); setTimeout(() => { const k = mkKey('ربات معاملاتی', ['185.143.232.10'], true); API.keys.unshift(k); renderApi(); showKeys(k); }, 450); },
     dlvMethod:   () => { JUMPS.dlv(); DL.qty = { b1:2 }; renderDlv(); setTimeout(() => $('#dlGo').click(), 450); },
     dlvNoCity:   () => { JUMPS.dlvLoc(); setTimeout(() => $('#dlLocs').scrollTop = 9999, 500); },
