@@ -3230,8 +3230,8 @@ button.wal-toman:active{background:var(--background-surface)}
 .api-foot .btn{margin:0}
 .api-max{display:flex; gap:8px; margin:0 0 12px; padding:10px 12px; border-radius:12px; background:var(--components-snackbar-warning-bg); border:1px solid var(--components-snackbar-warning-border); font-size:var(--font-size-body-small); line-height:var(--line-height-body-small); color:var(--components-snackbar-warning-fg); animation:ipIn var(--dur-base) var(--ease-out) both}
 .api-max[hidden]{display:none}
-.api-noip{margin:12px 0 0}
-.api-opt{font-weight:400; color:var(--content-tertiary); font-size:inherit}
+.api-ipbox{margin-top:12px; animation:ipIn var(--dur-base) var(--ease-out) both}
+.api-ipbox[hidden]{display:none}
 .api-tag.open-ip{font-family:inherit; font-weight:600; background:var(--components-tag-red-bg); color:var(--components-tag-red-label)}
 .ak-meta li.ak-open{direction:rtl; text-align:right; font-family:inherit; color:var(--components-tag-red-label); background:var(--components-tag-red-bg)}
 .api-max .ico{flex:none; margin-top:1px} .api-max b{font-weight:600}
