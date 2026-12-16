@@ -71,7 +71,7 @@
 - **پنل تست:** state `test`، `setTest`، `syncTp`، `applyTest` · پرش‌ها `JUMPS` و `#tpJump` · بخش‌ها `<details class="tp-sec" data-sec>`، `select[data-t]`، `.tp-sw`، `.tp-jumpx`، `SEC_OF`.
 
 ### کد هر فیچر
-- **تحویل:** `DSTAT`، `test.dlv`، `test.dlvShip`، `renderTrack`، `renderShipTrack`، `dlCodeBox`، `dlFoot`، `openDetails(inv)`، `dlCalc`، `renderInv`، `resetDlv`، `shipMock`، `SHIP_BASE`، `INS_PER_M`، `insOf`، `#screenDlOrders`، `#screenDlRcp`، `#rcOkModal`، `DL_DRONE`، `dlvEvents()`
+- **تحویل:** `DSTAT`، `test.dlv`، `test.dlvShip`، `renderTrack`، `renderShipTrack`، `dlCodeBox`، `dlFoot`، `openDetails(inv)`، `dlCalc`، `renderInv`، `resetDlv`، `shipMock`، `SHIP_BASE`، `INS_PER_M`، `insOf`، `#screenDlOrders`، `#screenDlRcp`، `#rcOkModal`، `DL_DRONE`، `dlvEvents()`؛ خطاهای ثبت: `DLV_FAIL`، `dlFail(k)`، `dlRequest()`، `startDlvOnly()`، `BQ.dlv` در `runFlow`/`setWork`، `test.dlvRes`، `#brDlActs`، پرش‌های `dlvFail*`
 - **وام:** `LN_FEES`، `PROVIDERS`، `test.loan`، `test.bank`، `test.loanPx`، `test.loanHealth`
 - **خرید قسطی:** بخش `10b) خرید قسطی`، پیشوند `ci`
 - **دعوت دوست:** بخش `R) دعوت دوست`، پیشوند `rf`: `test.rf` (none / pend / both)، کمپین `CAMPAIGNS.invite` و `rfCamp()`، `RF_SOT` (۳) و `RF_CAMP_SOT` (۱)، `rfEvents()`، `RF`، `resetRf`، `renderRf`، `renderRfHist`، `openRf`، `openShare`، `RF_CARDS`، `#screenInvite`، `#screenInviteHist`، `#rfShareModal`، ورودی‌ها با `data-rf`، مسیرها `Invite` و `Invite/History`. `RF_READY` چون `setCampaign` قبل از این بخش اجرا می‌شود.

@@ -1556,10 +1556,11 @@
     let h = '';
     if (viaGateway()) h += st(phase === 'pay' ? 'now' : fail ? 'fail' : 'done', 'واریز به کیف پول',
       phase === 'pay' ? 'در حال بررسی پرداخت' : fail ? 'پرداخت ناموفق بود' : `${T_fmt(BQ.payAmt)} به کیف پول شما واریز شد.`);
-    if (!isDep()) h += st(phase === 'buy' ? 'now' : 'wait', 'خرید ' + aw(BQ.asset), `خرید ${g3(BQ.grams)} ${asOf(BQ.asset).full}`);
+    if (!isDep() && !BQ.noBuy) h += st(phase === 'buy' ? 'now' : phase === 'dlv' ? 'done' : 'wait', 'خرید ' + aw(BQ.asset), `خرید ${g3(BQ.grams)} ${asOf(BQ.asset).full}`);
+    if (BQ.dlv) h += st(phase === 'dlv' ? 'now' : 'wait', 'ثبت درخواست تحویل', BQ.dlvShip ? 'ارسال درب منزل' : 'تحویل در شعبه');
     $('#brSteps').innerHTML = h;
     $('#brSpin').hidden = fail; $('#brPayWarn').hidden = !fail; $('#brPayActs').hidden = !fail;
-    $('#brWorkTitle').textContent = fail ? 'پرداخت انجام نشد' : isDep() ? 'در حال واریز' : 'در حال خرید ' + aw(BQ.asset);
+    $('#brWorkTitle').textContent = fail ? 'پرداخت انجام نشد' : BQ.dlv ? 'در حال ثبت درخواست تحویل' : isDep() ? 'در حال واریز' : 'در حال خرید ' + aw(BQ.asset);
     $('#brWorkTxt').textContent = fail ? 'مبلغی به کیف‌پول شما واریز نشد. اگر مبلغی از حساب بانکی شما کم شده باشد، حداکثر تا ۷۲ ساعت به حساب شما برمی‌گردد.'
                                        : 'لطفاً چند لحظه صبر کنید و از این صفحه خارج نشوید.';
   }
@@ -1614,19 +1615,47 @@
       a:['صفحه اصلی', okHome], b:['تاریخچه', goHist('withdraw')], h });
     $('#screenBuy .br-body').scrollTop = 0; go('buy');
   }
+  /* ---------- physical delivery: payment → deposit lookup → buy (createOrder) → delivery request (withdraw), one page ----------
+     any failure → one failure page: the shared title, the step's message, and a button to that step's history tab */
+  const DLV_FAIL = { title:'ثبت درخواست تحویل فیزیکی با مشکل مواجه شد',
+    payment:['پرداخت ناموفق بود. اگر مبلغی از حسابتان کسر شده، بخش «واریز» را در تاریخچه بررسی کنید.', 'deposit'],
+    depositLookup:['وضعیت پرداخت مشخص نیست. بخش «واریز» را در تاریخچه بررسی کنید.', 'deposit'],
+    createOrder:['خرید تأیید نشد. پیش از خرید دوباره، بخش «خرید و فروش» را در تاریخچه بررسی کنید.', 'trade'],
+    withdraw:['ثبت درخواست تحویل تأیید نشد. پیش از تلاش مجدد، بخش «تحویل فیزیکی» را در تاریخچه بررسی کنید.', 'delivery'] };
+  function failMode(dlv){ $('#brDlActs').hidden = !dlv; $('#brFailActs').hidden = dlv; }
+  function dlFail(k){
+    BQ.histTab = DLV_FAIL[k][1]; failMode(true);
+    $('#brFailTitle').textContent = DLV_FAIL.title; $('#brFailTxt').textContent = DLV_FAIL[k][0];
+    brShow('fail');
+  }
+  async function dlRequest(){                                   // the last step: the delivery request itself
+    setWork('dlv'); await wait(1100); if (state.screen !== 'buy') return;
+    if (test.dlvRes === 'withdraw') return dlFail('withdraw');
+    BQ.onDone();
+  }
+  function startDlvOnly(onDone){                                // nothing to pay or buy: only the request step
+    BQ = { dlv:true, noBuy:true, ctx:'inflow', dlvShip:DL.method === 'ship', onDone }; cfFrom = state.screen;
+    setWork('dlv'); brShow('work'); $('#screenBuy .br-body').scrollTop = 0; go('buy');
+    dlRequest();
+  }
   async function runFlow(){
+    const dres = BQ.dlv ? test.dlvRes : 'ok';
     if (viaGateway()){
       setWork('pay'); await wait(900); if (state.screen !== 'buy') return;
-      if (test.buyres === 'payfail' && !BQ.payTried){ BQ.payTried = true; return setWork('payfail'); }
+      if (dres === 'payment' || dres === 'depositLookup') return dlFail(dres);
+      if (!BQ.dlv && test.buyres === 'payfail' && !BQ.payTried){ BQ.payTried = true; return setWork('payfail'); }
       payToWallet(BQ.payAmt);
     }
-    if (isDep()){ setWork('paid'); await wait(700); return depositSucceeded(); }
+    if (isDep()){ if (BQ.dlv) return dlRequest(); setWork('paid'); await wait(700); return depositSucceeded(); }
     setWork('buy'); await wait(3000); if (state.screen !== 'buy') return;
+    if (dres === 'createOrder') return dlFail('createOrder');
+    if (BQ.dlv){ recordTrade(BQ); return dlRequest(); }
     if (test.buyres === 'fail' && !BQ.buyTried){
       BQ.buyTried = true;
       $('#brFailTxt').textContent = BQ.topup
         ? `مبلغ ${T_fmt(BQ.payAmt)} به کیف‌پول شما واریز شد اما خرید ${aw(BQ.asset)} با مشکل مواجه شد.`
         : `خرید ${aw(BQ.asset)} با مشکل مواجه شد و مبلغی از کیف‌پول شما کم نشد.`;
+      $('#brFailTitle').textContent = 'خرید طلا انجام نشد'; failMode(false);
       return brShow('fail');
     }
     buySucceeded();
@@ -1751,6 +1780,8 @@
     setLoading($('#brRetry'), true); await wait(1600); setLoading($('#brRetry'), false);
     BQ.wallet = STK.toman; buySucceeded();
   });
+  $('#brDlHist').addEventListener('click', () => goHist(BQ.histTab)());
+  $('#brDlHome').addEventListener('click', okHome);
   $('#brOkBtn').addEventListener('click', () => OKH.a && OKH.a());
   $('#brOk2').addEventListener('click', () => OKH.b && OKH.b());
   $$('.br-wallet').forEach(b => b.addEventListener('click', () => {
@@ -2872,11 +2903,12 @@
     if (c.short && !btn.dataset.ok){ return openShort({ g:c.gT, free:c.free, short:c.short }, 'سفارش', 'سفارش تحویل را ثبت کنید', () => { btn.dataset.ok = '1'; btn.click(); delete btn.dataset.ok; }); }
     openOtpSheet({ title:'تأیید سفارش تحویل', cta:c.short || c.pay ? 'تأیید و ادامه' : 'تأیید و ثبت سفارش', what:'ثبت سفارش تحویل فیزیکی', onVerify:() => {
       const d0 = dlCalc();
-      if (!d0.short && !d0.pay) return placeOrder();
-      // shipping only → pay the fee through the gateway; with a shortfall → THE purchase flow carries the fee too (one payment)
-      if (!d0.short) return openConfirm(() => { const d = dlCalc(); return { kind:'deposit', toman:d.pay, title:'پرداخت هزینه ارسال', ship:d.ship, wallet:d.walletUse, silent:true, onDone:placeOrder }; });
+      if (!d0.short && !d0.pay) return startDlvOnly(placeOrder);
+      // shipping only → pay the fee through the gateway; with a shortfall → THE purchase flow carries the fee too (one payment). Both end in the request step.
+      const sh = DL.method === 'ship';
+      if (!d0.short) return openConfirm(() => { const d = dlCalc(); return { kind:'deposit', toman:d.pay, title:'پرداخت هزینه ارسال', ship:d.ship, wallet:d.walletUse, silent:true, dlv:true, dlvShip:sh, onDone:placeOrder }; });
       openConfirm(() => { const d = dlCalc();
-        return { grams:d.short, toman:d.buyT, feeT:d.short * d.p * d.f, p:d.p, f:d.f, buy:true, topup:d.pay > 0, custom:false, wallet:d.walletUse, ship:d.ship, silent:true, onDone:placeOrder }; });
+        return { grams:d.short, toman:d.buyT, feeT:d.short * d.p * d.f, p:d.p, f:d.f, buy:true, topup:d.pay > 0, custom:false, wallet:d.walletUse, ship:d.ship, silent:true, dlv:true, dlvShip:sh, onDone:placeOrder }; });
     } });
   });
   // edit quantities (sheet)
@@ -4051,7 +4083,7 @@
      Changing any switch resets the prototype to the home screen in that state.
      ===================================================================== */
   var CAMP_SILVER = false, svSeen = false;
-  const test = { rf:'both', dlvShip:'none', ciState:'none', ciMetal:'gold', ciProv:'zarpin', ciHealth:'safe', ciFind:'ok', ciRes:'ok', goal:'mid', loan:'none', kyc:'1', bank:'ok', loanPx:'same', loanHealth:'ok', login:'1', balance:'1', apis:'some', number:'new', homev:'old', tiles:'5', tradev:'old', deps:'many', buyres:'ok', dlv:'none', dlvHist:'0' };
+  const test = { rf:'both', dlvShip:'none', ciState:'none', ciMetal:'gold', ciProv:'zarpin', ciHealth:'safe', ciFind:'ok', ciRes:'ok', goal:'mid', loan:'none', kyc:'1', bank:'ok', loanPx:'same', loanHealth:'ok', login:'1', balance:'1', apis:'some', number:'new', homev:'old', tiles:'5', tradev:'old', deps:'many', buyres:'ok', dlvRes:'ok', dlv:'none', dlvHist:'0' };
   const TRADES = { new:$('#screenTrade2'), old:$('#screenTrade') };
   const TOTAL = 201061381;
   const tpToggle = $('#tpToggle'), tpPanel = $('#tpPanel');
@@ -4097,7 +4129,7 @@
       if (k === 'ciFind'){ if (state.screen === 'ciReq') renderCiReq(); return; }
       resetCi(); if (state.screen.startsWith('ci')){ $$('.modal.open').forEach(closeModal); ciGoHome(); } return;
     }
-    if (k === 'buyres') return syncTp();                       // no reset
+    if (k === 'buyres' || k === 'dlvRes') return syncTp();                       // no reset
     if (k === 'goal'){ GL.ov = null; GL.pend = false; GL.below = goalHave() < goalTarget(); renderGoals(); renderTrade(); return syncTp(); }
     if (k === 'deps'){ setDeps(); return syncTp(); }           // swap deposits in place (no reset)
     applyTest();
@@ -4647,6 +4679,10 @@
   CI_READY = true; resetCi();
 
   function setLoanTest(v){ forceStake(); test.loan = v; syncTp(); resetLoan(); refreshLoanUI(); }
+  function dlFailJump(k){                                      // the delivery failure page, straight from the test panel
+    forceStake(); BQ = { dlv:true, ctx:'inflow', asset:'gold' }; cfFrom = 'dlvInv';
+    stStack = ['home']; dlFail(k); $('#screenBuy .br-body').scrollTop = 0; go('buy');
+  }
   const JUMPS = {
     goalPick:     () => { test.goal = 'none'; GL.ov = .2; syncTp(); renderGoals(); renderTrade(); setTimeout(openGoalPick, 300); },
     goalPickOne:  () => { test.goal = 'none'; GL.ov = 15.7; syncTp(); renderGoals(); renderTrade(); setTimeout(openGoalPick, 300); },
@@ -4739,6 +4775,10 @@
     dlvInv:      () => { JUMPS.dlvLoc(); setTimeout(() => $('#dlLocs .dl-loc').click(), 450); },
     dlvInvOk:    () => { JUMPS.dlv(); DL.qty = { b05:1 }; renderDlv(); openLocs(); setTimeout(() => $('#dlLocs .dl-loc').click(), 450); },
     dlvEdit:     () => { JUMPS.dlvInv(); setTimeout(openEdit, 950); },
+    dlvFailPayment:  () => dlFailJump('payment'),
+    dlvFailLookup:   () => dlFailJump('depositLookup'),
+    dlvFailBuy:      () => dlFailJump('createOrder'),
+    dlvFailWithdraw: () => dlFailJump('withdraw'),
     menu:        () => { forceStake(); openMenu(); },
     api:         () => { forceStake(); setTest('apis', 'some'); openApi(); },
     apiEmpty:    () => { forceStake(); setTest('apis', 'none'); openApi(); },
