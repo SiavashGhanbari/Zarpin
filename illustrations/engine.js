@@ -3,10 +3,12 @@
 import * as THREE from 'three';
 
 /* ---------- Settings ---------- */
-const DEFAULTS = {
+export const DEFAULTS = {
+  speed: 1,            // automatic motion: 1 = one full swing in autoPeriod seconds, 2 = twice as fast, 0 = still
   maxAngle: 45,        // horizontal limit, degrees to each side
   maxTilt: 25,         // vertical limit, degrees up and down
   autoAngle: 20,       // how far the automatic motion swings, degrees to each side
+  autoTilt: 0,         // how far the automatic motion tilts, degrees up and down
   autoPeriod: 14,      // seconds for one full slow swing
   dragAngle: 0.3,      // degrees per CSS pixel of finger travel
   friction: 3.2,       // higher = stops sooner after release
@@ -295,6 +297,14 @@ export function createIllustration(container, buildParts, options = {}) {
   on('pointerdown', down); on('pointermove', move); on('keydown', key);
   for (const t of ['pointerup', 'pointercancel', 'lostpointercapture']) on(t, up);
 
+  // Where the automatic motion wants to be. With both directions on, it draws a slow figure of eight.
+  const swing = () => {
+    if (still || !cfg.speed) return V(0, 0);
+    return V(Math.min(cfg.autoAngle, cfg.maxAngle) * Math.sin(phase),
+             Math.min(cfg.autoTilt, cfg.maxTilt) * Math.sin(cfg.autoAngle ? phase * 2 : phase));
+  };
+  const gap = V(0, 0);     // distance still to close before the motion follows the swing exactly
+
   function step(dt) {
     if (pointer !== null) auto = 0;
     else if (rest < cfg.resumeDelay) {
@@ -305,14 +315,16 @@ export function createIllustration(container, buildParts, options = {}) {
       if (Math.abs(goal.y) >= cfg.maxTilt) speed.y = 0;
       if (speed.length() < 4) rest += dt;
       // Pick up the swing from wherever the user left it.
-      if (rest >= cfg.resumeDelay) phase = Math.asin(Math.max(-1, Math.min(1, goal.x / cfg.autoAngle)));
+      if (rest >= cfg.resumeDelay) {
+        phase = cfg.autoAngle ? Math.asin(Math.max(-1, Math.min(1, goal.x / cfg.autoAngle))) : 0;
+        gap.copy(goal).sub(swing());
+      }
     } else {
-      // Swing sideways and let the tilt settle back to straight-on.
       auto = Math.min(1, auto + dt / 2.5);
-      if (!still) phase += dt * auto * Math.PI * 2 / cfg.autoPeriod;
-      const ease = 1 - Math.exp(-3 * auto * dt);
-      goal.x += (still ? 0 - goal.x : limitX(cfg.autoAngle * Math.sin(phase)) - goal.x) * ease;
-      goal.y += (0 - goal.y) * ease;
+      phase += dt * auto * cfg.speed * Math.PI * 2 / cfg.autoPeriod;
+      gap.multiplyScalar(Math.exp(-3 * auto * dt));
+      goal.copy(swing()).add(gap);
+      nudge(0, 0);
     }
     shown.lerp(goal, 1 - Math.exp(-16 * dt));
     turntable.rotation.set(shown.y * RAD, shown.x * RAD, 0);
@@ -340,6 +352,12 @@ export function createIllustration(container, buildParts, options = {}) {
 
   return {
     get angle() { return { x: shown.x, y: shown.y }; },
+    // Change any setting while it runs: art.update({ speed: 2, autoAngle: 30 })
+    update(next) {
+      Object.assign(cfg, next);
+      nudge(0, 0);
+      gap.copy(goal).sub(swing());
+    },
     dispose() {
       renderer.setAnimationLoop(null); ro.disconnect(); io.disconnect();
       container.removeEventListener('pointerdown', down); container.removeEventListener('pointermove', move); container.removeEventListener('keydown', key);

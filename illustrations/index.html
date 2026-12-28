@@ -12,28 +12,52 @@
   main { max-width: 960px; margin: 0 auto; }
   h1 { font-size: var(--font-size-heading-large); line-height: var(--line-height-heading-large); }
   header p { margin-top: 8px; color: var(--content-secondary); font-size: var(--font-size-body-large); line-height: var(--line-height-body-large); }
-  #gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 24px; margin-top: 32px; }
+  #gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 40px 24px; margin-top: 32px; }
   .stage { aspect-ratio: 1; border-radius: 24px; background: linear-gradient(var(--gold-50), var(--background-page)); box-shadow: inset 0 0 0 1px var(--border-subtle); overflow: hidden; }
   .stage:focus-visible { outline: 2px solid var(--gold-600); outline-offset: 2px; }
   h2 { margin-top: 16px; font-size: var(--font-size-title-large); line-height: var(--line-height-title-large); }
   article p { color: var(--content-secondary); font-size: var(--font-size-body-medium); line-height: var(--line-height-body-medium); }
   .zp-button { margin-top: 12px; }
+  .settings { margin-top: 16px; padding: 16px; border-radius: 16px; background: var(--background-surface); }
+  .settings .zp-button { margin-top: 8px; }
+  fieldset { min-width: 0; padding: 0; border: 0; }
+  fieldset + fieldset { margin-top: 12px; padding-top: 16px; border-top: 1px solid var(--border-subtle); }
+  legend { float: inline-start; width: 100%; margin-bottom: 8px; font-weight: 700; font-size: var(--font-size-title-small); line-height: var(--line-height-title-small); }
+  .field { clear: both; display: grid; grid-template-columns: 1fr auto; font-size: var(--font-size-body-medium); line-height: var(--line-height-body-medium); }
+  .field output { color: var(--content-secondary); }
+  .field input { grid-column: 1 / -1; width: 100%; height: 32px; margin: 0; appearance: none; -webkit-appearance: none; cursor: pointer;
+    background: linear-gradient(to left, var(--gold-600) var(--fill), var(--border-default) var(--fill)) center / 100% 4px no-repeat; }
+  .field input::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; border: 2px solid var(--background-page); border-radius: 50%; background: var(--gold-600); }
+  .field input::-moz-range-thumb { box-sizing: border-box; width: 20px; height: 20px; border: 2px solid var(--background-page); border-radius: 50%; background: var(--gold-600); }
+  .field input:focus-visible { outline: 2px solid var(--gold-600); outline-offset: 2px; border-radius: 8px; }
   .error { color: var(--content-danger); }
   code { direction: ltr; unicode-bidi: isolate; }
 </style>
-<script type="importmap">{ "imports": { "three": "./vendor/three-0.170.0.module.min.js" } }</script>
+<!-- After changing any .js file here, raise every ?v= so browsers do not mix old and new files. -->
+<script type="importmap">
+{ "imports": {
+  "three": "./vendor/three-0.170.0.module.min.js",
+  "./engine.js": "./engine.js?v=2",
+  "./key.js": "./key.js?v=2",
+  "./check.js": "./check.js?v=2",
+  "./list.js": "./list.js?v=2",
+  "./settings.js": "./settings.js?v=2",
+  "./download.js": "./download.js?v=2"
+} }
+</script>
 </head>
 <body>
 <main>
   <header>
     <h1>تصویرسازی‌های زرپین</h1>
-    <p>تصویرسازی‌های سه‌بعدی و زنده با Three.js. برای چرخاندن، روی هر کدام بکشید.</p>
+    <p>تصویرسازی‌های سه‌بعدی و زنده با Three.js. برای چرخاندن، روی هر کدام بکشید. فایل دانلودی همان تنظیماتی را دارد که اینجا انتخاب می‌کنید.</p>
   </header>
   <div id="gallery"></div>
 </main>
 <script type="module">
   import { illustrations } from './list.js';
   import { download } from './download.js';
+  import { settingsPanel } from './settings.js';
   const make = (tag, props) => Object.assign(document.createElement(tag), props);
   for (const { id, title, usage, create } of illustrations) {
     const card = make('article', { id });
@@ -50,13 +74,15 @@
     button.addEventListener('click', async () => {
       error.textContent = '';
       button.disabled = true;
-      try { await download(id, create.name); }
+      try { await download(id, create.name, settings.values); }
       catch (e) { console.error(e); error.textContent = 'دانلود انجام نشد. اتصال اینترنت را بررسی کنید و دوباره بزنید.'; }
       button.disabled = false;
     });
-    card.append(stage, make('h2', { textContent: title }), make('p', { textContent: `کاربرد: ${usage}` }), file, button, error);
+    let art;
+    const settings = settingsPanel(id, title, values => art.update(values));
+    card.append(stage, make('h2', { textContent: title }), make('p', { textContent: `کاربرد: ${usage}` }), file, settings.panel, button, error);
     document.getElementById('gallery').append(card);
-    create(stage);
+    art = create(stage, settings.values);
   }
 </script>
 </body>
