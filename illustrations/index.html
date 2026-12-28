@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تصویرسازی‌های زرپین</title>
+<link rel="stylesheet" href="../storybook/tokens/tokens.css">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { padding: 32px 24px; background: var(--background-page); color: var(--content-primary); font-family: var(--font-family); }
+  main { max-width: 960px; margin: 0 auto; }
+  h1 { font-size: var(--font-size-heading-large); line-height: var(--line-height-heading-large); }
+  header p { margin-top: 8px; color: var(--content-secondary); font-size: var(--font-size-body-large); line-height: var(--line-height-body-large); }
+  #gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 24px; margin-top: 32px; }
+  .stage { aspect-ratio: 1; border-radius: 24px; background: linear-gradient(var(--gold-50), var(--background-page)); box-shadow: inset 0 0 0 1px var(--border-subtle); overflow: hidden; }
+  .stage:focus-visible { outline: 2px solid var(--gold-600); outline-offset: 2px; }
+  h2 { margin-top: 16px; font-size: var(--font-size-title-large); line-height: var(--line-height-title-large); }
+  article p { color: var(--content-secondary); font-size: var(--font-size-body-medium); line-height: var(--line-height-body-medium); }
+  code { direction: ltr; unicode-bidi: isolate; }
+</style>
+<script type="importmap">{ "imports": { "three": "./vendor/three-0.170.0.module.min.js" } }</script>
+</head>
+<body>
+<main>
+  <header>
+    <h1>تصویرسازی‌های زرپین</h1>
+    <p>تصویرسازی‌های سه‌بعدی و زنده با Three.js. برای چرخاندن، روی هر کدام بکشید.</p>
+  </header>
+  <div id="gallery"></div>
+</main>
+<script type="module">
+  import { illustrations } from './list.js';
+  const make = (tag, props) => Object.assign(document.createElement(tag), props);
+  for (const { id, title, usage, create } of illustrations) {
+    const card = make('article', { id });
+    const stage = make('div', { className: 'stage', tabIndex: 0, role: 'img', ariaLabel: `تصویرسازی ${title}؛ برای چرخاندن بکشید` });
+    const file = make('p', { textContent: 'فایل: ' });
+    file.append(make('code', { textContent: `${id}.js` }));
+    card.append(stage, make('h2', { textContent: title }), make('p', { textContent: `کاربرد: ${usage}` }), file);
+    document.getElementById('gallery').append(card);
+    create(stage);
+  }
+</script>
+</body>
+</html>

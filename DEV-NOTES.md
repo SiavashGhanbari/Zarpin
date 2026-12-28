@@ -39,6 +39,7 @@
 | `404.html` | مسیریابی SPA برای GitHub Pages |
 | `ds/` / `storybook/` | Storybook ساخته‌شده / سورس (`src/ds/components.css`، `components.js`، `icons/`، `src/components`، `src/patterns`) |
 | `flow.html` | فلوچارت Mermaid |
+| `illustrations/` | تصویرسازی‌های سه‌بعدی Three.js: `engine.js` مشترک، یک فایل برای هر تصویرسازی، `list.js` و گالری. هنوز به اپ وصل نیستند. |
 | `zarpin-api-docs.html` | مستندات API، لینک از «مدیریت API» |
 | `راهنما.txt` / `README.md` | راهنمای تست. کد تأیید همه‌جا `123456`. |
 
