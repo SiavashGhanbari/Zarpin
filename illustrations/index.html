@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>تصویرسازی‌های زرپین</title>
 <link rel="stylesheet" href="../storybook/tokens/tokens.css">
+<link rel="stylesheet" href="../storybook/src/ds/components.css">
 <style>
   * { box-sizing: border-box; margin: 0; }
   body { padding: 32px 24px; background: var(--background-page); color: var(--content-primary); font-family: var(--font-family); }
@@ -16,6 +17,8 @@
   .stage:focus-visible { outline: 2px solid var(--gold-600); outline-offset: 2px; }
   h2 { margin-top: 16px; font-size: var(--font-size-title-large); line-height: var(--line-height-title-large); }
   article p { color: var(--content-secondary); font-size: var(--font-size-body-medium); line-height: var(--line-height-body-medium); }
+  .zp-button { margin-top: 12px; }
+  .error { color: var(--content-danger); }
   code { direction: ltr; unicode-bidi: isolate; }
 </style>
 <script type="importmap">{ "imports": { "three": "./vendor/three-0.170.0.module.min.js" } }</script>
@@ -30,13 +33,28 @@
 </main>
 <script type="module">
   import { illustrations } from './list.js';
+  import { download } from './download.js';
   const make = (tag, props) => Object.assign(document.createElement(tag), props);
   for (const { id, title, usage, create } of illustrations) {
     const card = make('article', { id });
     const stage = make('div', { className: 'stage', tabIndex: 0, role: 'img', ariaLabel: `تصویرسازی ${title}؛ برای چرخاندن بکشید` });
     const file = make('p', { textContent: 'فایل: ' });
     file.append(make('code', { textContent: `${id}.js` }));
-    card.append(stage, make('h2', { textContent: title }), make('p', { textContent: `کاربرد: ${usage}` }), file);
+    const button = make('button', { className: 'zp-button', type: 'button', ariaLabel: `دانلود فایل js تصویرسازی ${title}` });
+    Object.assign(button.dataset, { variant: 'tonal', color: 'neutral', size: 'lg', block: '' });
+    const icon = make('span', { className: 'zp-icon', ariaHidden: 'true' });
+    // Absolute, because a relative url() in a variable resolves against the stylesheet that uses it.
+    icon.style.setProperty('--icon-image', `url("${new URL('../storybook/src/ds/icons/download.svg', location.href)}")`);
+    button.append(icon, 'دانلود فایل js');
+    const error = make('p', { className: 'error', role: 'alert' });
+    button.addEventListener('click', async () => {
+      error.textContent = '';
+      button.disabled = true;
+      try { await download(id, create.name); }
+      catch (e) { console.error(e); error.textContent = 'دانلود انجام نشد. اتصال اینترنت را بررسی کنید و دوباره بزنید.'; }
+      button.disabled = false;
+    });
+    card.append(stage, make('h2', { textContent: title }), make('p', { textContent: `کاربرد: ${usage}` }), file, button, error);
     document.getElementById('gallery').append(card);
     create(stage);
   }
