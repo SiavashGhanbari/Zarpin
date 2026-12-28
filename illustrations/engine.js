@@ -4,11 +4,11 @@ import * as THREE from 'three';
 
 /* ---------- Settings ---------- */
 export const DEFAULTS = {
-  speed: 1,            // automatic motion: 1 = one full swing in autoPeriod seconds, 2 = twice as fast, 0 = still
+  speed: 2,            // automatic motion: 1 = one full swing in autoPeriod seconds, 2 = twice as fast, 0 = still
   maxAngle: 45,        // horizontal limit, degrees to each side
   maxTilt: 25,         // vertical limit, degrees up and down
-  autoAngle: 20,       // how far the automatic motion swings, degrees to each side
-  autoTilt: 0,         // how far the automatic motion tilts, degrees up and down
+  autoAngle: 30,       // how far the automatic motion swings, degrees to each side
+  autoTilt: 3,         // how far the automatic motion tilts, degrees up and down
   autoPeriod: 14,      // seconds for one full slow swing
   dragAngle: 0.3,      // degrees per CSS pixel of finger travel
   friction: 3.2,       // higher = stops sooner after release
