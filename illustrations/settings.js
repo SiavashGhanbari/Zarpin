@@ -1,4 +1,4 @@
-// The motion panel under each illustration. Changes apply live, are remembered in this browser,
+// The one motion panel shared by every illustration. Changes apply to all of them live, are remembered in this browser,
 // and are what the downloaded file is written with.
 import { DEFAULTS } from './engine.js';
 
@@ -25,17 +25,18 @@ const make = (tag, props, ...children) => {
   return node;
 };
 
-function load(id) {
+const STORE = 'zarpin-illustrations';
+function load() {
   let saved = {};
-  try { saved = JSON.parse(localStorage.getItem(`zarpin-illustration-${id}`)) || {}; } catch { /* storage blocked or damaged */ }
+  try { saved = JSON.parse(localStorage.getItem(STORE)) || {}; } catch { /* storage blocked or damaged */ }
   return Object.fromEntries(FIELDS.map(({ key, max }) => {
     const ok = Number.isFinite(saved[key]) && saved[key] >= 0 && saved[key] <= max;
     return [key, ok ? saved[key] : DEFAULTS[key]];
   }));
 }
 
-export function settingsPanel(id, title, onChange) {
-  const values = load(id), rows = {};
+export function settingsPanel(onChange) {
+  const values = load(), rows = {};
   const show = () => {
     for (const { key, text } of FIELDS) {
       const { input, output } = rows[key];
@@ -47,12 +48,12 @@ export function settingsPanel(id, title, onChange) {
   };
   const changed = () => {
     show();
-    try { localStorage.setItem(`zarpin-illustration-${id}`, JSON.stringify(values)); } catch { /* not remembered, still applied */ }
+    try { localStorage.setItem(STORE, JSON.stringify(values)); } catch { /* not remembered, still applied */ }
     onChange({ ...values });
   };
 
   const groups = GROUPS.map(group => make('fieldset', {}, make('legend', { textContent: group.title }), ...group.fields.map(({ key, label, max, step }) => {
-    const input = make('input', { type: 'range', id: `${id}-${key}`, min: 0, max, step });
+    const input = make('input', { type: 'range', id: `set-${key}`, min: 0, max, step });
     const output = make('output', { htmlFor: input.id });
     rows[key] = { input, output };
     input.addEventListener('input', () => {
@@ -70,9 +71,14 @@ export function settingsPanel(id, title, onChange) {
   Object.assign(reset.dataset, { variant: 'naked', color: 'neutral', size: 'md', block: '' });
   reset.addEventListener('click', () => { for (const { key } of FIELDS) values[key] = DEFAULTS[key]; changed(); });
 
-  const panel = make('div', { className: 'settings', role: 'group', ariaLabel: `تنظیمات حرکت ${title}` }, ...groups);
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) panel.append(make('p', { textContent: 'حرکت خودکار دیده نمی‌شود، چون «کاهش حرکت» در دستگاه شما روشن است.' }));
-  panel.append(reset);
+  const body = make('div', { className: 'settings-body' }, ...groups);
+  const panel = make('details', { className: 'settings' }, make('summary', { textContent: 'تنظیمات حرکت همه‌ی تصویرسازی‌ها' }), body);
+  // Beside the gallery on wide screens; a closed bar at the bottom on phones, so the result stays in view.
+  const wide = matchMedia('(min-width: 1000px)');
+  const fit = () => { panel.open = wide.matches; };
+  wide.addEventListener('change', fit); fit();
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) body.append(make('p', { textContent: 'حرکت خودکار دیده نمی‌شود، چون «کاهش حرکت» در دستگاه شما روشن است.' }));
+  body.append(reset);
   show();
   return { panel, get values() { return { ...values }; } };
 }

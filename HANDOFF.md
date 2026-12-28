@@ -23,7 +23,7 @@
 | **فیگما** | فایل `DIFrEqQfFrJY6SGK7bN8XX` | بوردهای فلو |
 | **فیگمای دیزاین سیستم** | فایل «Zarpin — Design System» `QiMNwDbc3gNGNJ6S2WXdJS` | کتابخانه‌ی کامپوننت‌ها. لینک هر کامپوننت در `storybook/src/ds/figma.js` است. |
 | **فلوچارت** | `flow.html` (لینک `/Zarpin/flow.html`) | نقشه‌ی همه‌ی فلوها با Mermaid |
-| **تصویرسازی‌های کدی** | `illustrations/` (لینک `/Zarpin/illustrations/`) | تصویرسازی‌های سه‌بعدی و زنده با Three.js. هر تصویرسازی کدی تازه اینجا اضافه می‌شود (راهنما: `illustrations/README.md`). |
+| **تصویرسازی‌های کدی** | `illustrations/` (لینک `/Zarpin/illustrations/`) | تصویرسازی‌های سه‌بعدی و زنده با Three.js. هر تصویرسازی کدی تازه اینجا اضافه می‌شود (راهنما: `illustrations/README.md`، ادامه‌ی کار: `illustrations/HANDOFF.md`). |
 
 **قاعده‌ی هم‌زمانی:** با هر تغییر فلو در اپ، `flow.html` در همان commit آپدیت می‌شود. اگر فلو در فیگما هم بورد دارد، بورد هم باید به‌روز شود یا در «سؤال‌های باز» یادداشت شود.
 
