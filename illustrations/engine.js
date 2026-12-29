@@ -253,7 +253,8 @@ export function createIllustration(container, buildParts, options = {}) {
 
   const mats = { gold: goldMaterial(), stone: stoneMaterial() };
   const emblem = new THREE.Group();
-  emblem.add(...frameArcs(mats), ...buildParts(mats));
+  const parts = buildParts(mats);        // a part may carry userData.update(), called before every frame
+  emblem.add(...frameArcs(mats), ...parts);
   const turntable = new THREE.Group();   // rests facing the viewer
   turntable.add(emblem);
   scene.add(turntable);
@@ -345,7 +346,7 @@ export function createIllustration(container, buildParts, options = {}) {
   resize();
 
   let prev = 0;
-  const frame = now => { step(Math.min(.05, prev ? (now - prev) / 1000 : 0)); prev = now; renderer.render(scene, camera); };
+  const frame = now => { step(Math.min(.05, prev ? (now - prev) / 1000 : 0)); prev = now; for (const p of parts) p.userData.update?.(); renderer.render(scene, camera); };
   // Do not spend battery while off screen.
   const io = new IntersectionObserver(([e]) => { prev = 0; renderer.setAnimationLoop(e.isIntersecting ? frame : null); });
   io.observe(container);
