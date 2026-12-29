@@ -46,13 +46,13 @@
 <script type="importmap">
 { "imports": {
   "three": "./vendor/three-0.170.0.module.min.js",
-  "./engine.js": "./engine.js?v=6",
-  "./key.js": "./key.js?v=6",
-  "./check.js": "./check.js?v=6",
-  "./clock.js": "./clock.js?v=6",
-  "./list.js": "./list.js?v=6",
-  "./settings.js": "./settings.js?v=6",
-  "./download.js": "./download.js?v=6"
+  "./engine.js": "./engine.js?v=7",
+  "./key.js": "./key.js?v=7",
+  "./check.js": "./check.js?v=7",
+  "./clock.js": "./clock.js?v=7",
+  "./list.js": "./list.js?v=7",
+  "./settings.js": "./settings.js?v=7",
+  "./download.js": "./download.js?v=7"
 } }
 </script>
 </head>
@@ -91,7 +91,7 @@
       catch (e) { console.error(e); error.textContent = 'دانلود انجام نشد. اتصال اینترنت را بررسی کنید و دوباره بزنید.'; }
       button.disabled = false;
     });
-    card.append(stage, make('h2', { textContent: title }), make('p', { textContent: `کاربرد: ${usage}` }), file, button, error);
+    card.append(stage, make('h2', { textContent: title }), ...(usage ? [make('p', { textContent: `کاربرد: ${usage}` })] : []), file, button, error);
     document.getElementById('gallery').append(card);
     arts.push(create(stage, settings.values));
   }
