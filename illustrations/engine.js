@@ -28,7 +28,7 @@ function studioEnvironment(renderer) {
 
   // w/h: half size (tangent), s: edge softness, i: intensity
   const boxes = [
-    { d: dir(-9, 11),   w: .58, h: .48, s: .34, i: 1.9 },   // key softbox beside the camera: what the front faces mirror at rest
+    { d: dir(-9, 3),    w: .58, h: .66, s: .34, i: 1.9 },   // key softbox beside the camera: what the front faces mirror at rest
     { d: dir(34, 6),    w: .10, h: .75, s: .07, i: 4.4 },   // strip, sweeps across the faces on a right turn
     { d: dir(-64, 10),  w: .20, h: 1.0, s: .08, i: 4.6 },   // tall strip, left
     { d: dir(76, 14),   w: .36, h: .80, s: .16, i: 3.4 },   // softbox, right
